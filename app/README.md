@@ -621,6 +621,13 @@ ported here unchanged (`src/app/(frontend)/styles/`).
     documents changed, so the business itself and every edited listing count once. Checked locally with
     two accounts: 9 / 10 documents without a business (allowed / limited), 10, 48 + the business, 50 with a
     published business (allowed, allowed, limited), and a pending business (limited at 50).
+  - **15 free listings (25.11.2026, client: "15 машин бесплатно" was promised to the dealers).**
+    `FREE_LISTINGS = 15` (`hooks/listingLimit.ts`) is a floor under the business limit: a business
+    without a package (counted as the cheapest, Standard, 5) or on Standard may link 15 cars + jobs;
+    Luxury (50) and Premium (100) raise it. The account limit follows: `accountLimit` (`lib/listings.ts`)
+    is `ACTIVE_LIMIT` (= 15) or the `maxListings` of a **paid** package of a published business the
+    account owns, whichever is higher; the account pages show that number. The Standard column on
+    `/advertise` still says 5 — the client keeps Standard for other kinds of business.
   - **One look for car titles (23.11.2026).** A title is always `year make model` and the model is put in one
     look, whoever saves it — `normalizeModel` (`lib/car-models.ts`) in the account's save and in the
     `normalizeTitle` beforeChange hook of `car-listings` (so the admin too; a title typed by hand there is

@@ -6,7 +6,7 @@ import { AccountShell } from '@/components/account/AccountShell'
 import { ListingForm } from '@/components/account/ListingForm'
 import { getCustomer } from '@/lib/account'
 import { payloadClient } from '@/lib/cabinet'
-import { ACTIVE_LIMIT, activeCount, dealerChoices } from '@/lib/listings'
+import { ACTIVE_LIMIT, accountLimit, activeCount, dealerChoices } from '@/lib/listings'
 import { getCarMakes, getJobCategories } from '@/lib/queries-phase3'
 
 export const metadata: Metadata = { title: 'New listing' }
@@ -18,14 +18,15 @@ export default async function NewListingPage({ searchParams }: Props) {
   const kind = (await searchParams).type === 'job' ? 'job' : 'car'
   const me = await getCustomer()
   if (!me) redirect(`/account/login?next=${encodeURIComponent(`/account/listings/new?type=${kind}`)}`)
-  const active = await activeCount(await payloadClient(), me.id)
+  const payload = await payloadClient()
+  const [active, max] = await Promise.all([activeCount(payload, me.id), accountLimit(payload, me.id)])
   const title = kind === 'car' ? 'Sell your car' : 'Post a job'
   const other = kind === 'car' ? { href: '/account/listings/new?type=job', label: 'post a job' } : { href: '/account/listings/new?type=car', label: 'sell a car' }
-  if (active >= ACTIVE_LIMIT) {
+  if (active >= max) {
     return (
       <AccountShell eyebrow="My listings" title={title}>
         <div className="m-0">
-          You already have {ACTIVE_LIMIT} live or waiting listings — the most an account can have at once. Hide or delete one in{' '}
+          You already have {max} live or waiting listings — the most an account can have at once. Hide or delete one in{' '}
           <Link href="/account/listings" className="text-brand-navy underline">
             My listings
           </Link>{' '}
@@ -36,7 +37,7 @@ export default async function NewListingPage({ searchParams }: Props) {
   }
   const [makes, categories] = kind === 'car' ? [await getCarMakes(), []] : [[], await getJobCategories()]
   // An account that owns a business sells as that business by default (it can pick Private seller).
-  const dealers = kind === 'car' ? await dealerChoices(await payloadClient(), me.id) : []
+  const dealers = kind === 'car' ? await dealerChoices(payload, me.id) : []
   return (
     <AccountShell
       eyebrow="My listings"
@@ -44,7 +45,7 @@ export default async function NewListingPage({ searchParams }: Props) {
       wide
       intro={
         <>
-          Free for private sellers: up to {ACTIVE_LIMIT} listings at a time. Or{' '}
+          {max > ACTIVE_LIMIT ? `Your package allows up to ${max} listings at a time.` : `Free: up to ${ACTIVE_LIMIT} listings at a time.`} Or{' '}
           <Link href={other.href} className="text-brand-navy underline">
             {other.label}
           </Link>
