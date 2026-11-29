@@ -25,7 +25,8 @@ import {
   type CabinetResult,
   type PhotoChange,
 } from './cabinet'
-import { listingLimitMessage } from '../hooks/listingLimit'
+import { FREE_LISTINGS, listingLimitMessage } from '../hooks/listingLimit'
+import { packageOfBusiness } from '../hooks/packageLimits'
 import { normalizeModel } from './car-models'
 import { rowId } from './row-id'
 
@@ -40,7 +41,7 @@ export const COLLECTION = { car: 'car-listings', job: 'jobs' } as const
 
 /** Live or waiting listings a private account may have at once (cars and jobs together).
  *  15 since 18.10.2026 (client: "unlimited, or 15 — let people post, then we'll see"; was 3). */
-export const ACTIVE_LIMIT = 15
+export const ACTIVE_LIMIT = FREE_LISTINGS
 /** How long a listing stays up before it needs renewing. */
 export const LISTING_DAYS = 30
 export const MAX_CAR_PHOTOS = 10
@@ -133,6 +134,22 @@ async function parseDealer(payload: Payload, customer: Customer, sent: FormDataE
 /** The package limit's own text is for the team's admin; here it says what to do. */
 const DEALER_LIMIT_HELP = '. Hide or delete one of them, or write to us about a bigger package.'
 
+/**
+ * How many listings the account may have live or waiting at once: ACTIVE_LIMIT, or more when a
+ * published business it owns has a paid package that allows more (a dealer on Luxury or Premium).
+ */
+export async function accountLimit(payload: Payload, customerId: number) {
+  const { docs } = await payload.find({
+    collection: 'businesses',
+    where: { and: [{ owner: { equals: customerId } }, { status: { equals: 'published' } }] },
+    depth: 0,
+    limit: 20,
+    overrideAccess: true,
+  })
+  const pkgs = await Promise.all(docs.map((b) => packageOfBusiness(payload, b.id, undefined, { paidOnly: true })))
+  return Math.max(ACTIVE_LIMIT, ...pkgs.map((p) => p?.maxListings ?? 0))
+}
+
 /** Pending and live (not expired) listings of an account, cars and jobs together. */
 export async function activeCount(payload: Payload, customerId: number, excludeId?: { kind: Kind; id: number }) {
   const now = new Date().toISOString()
@@ -182,10 +199,11 @@ export async function saveListing(customer: Customer, kind: Kind, fd: FormData, 
   }
   if (await overDailyLimit(payload, customer.id)) return fail(429, DAILY_LIMIT_ERROR)
   if (!existing || existing.status === 'draft' || existing.status === 'rejected') {
-    const active = await activeCount(payload, customer.id, existing ? { kind, id: existing.id } : undefined)
-    if (active >= ACTIVE_LIMIT) {
-      return fail(400, `An account can have up to ${ACTIVE_LIMIT} live or waiting listings. Hide or delete one first.`)
-    }
+    const [active, max] = await Promise.all([
+      activeCount(payload, customer.id, existing ? { kind, id: existing.id } : undefined),
+      accountLimit(payload, customer.id),
+    ])
+    if (active >= max) return fail(400, `An account can have up to ${max} live or waiting listings. Hide or delete one first.`)
   }
 
   const parsed = (kind === 'car' ? carSchema : jobSchema).safeParse(toFields(fd))
@@ -315,8 +333,9 @@ export async function listingAction(customer: Customer, kind: Kind, id: number, 
     if (action === 'show') {
       if (doc.status !== 'draft') return fail(400, 'Only a hidden listing can be shown again.')
       if (tooSoon(doc)) return fail(429, TOO_SOON_ERROR)
-      if ((await activeCount(payload, customer.id, { kind, id })) >= ACTIVE_LIMIT) {
-        return fail(400, `An account can have up to ${ACTIVE_LIMIT} live or waiting listings. Hide or delete one first.`)
+      const max = await accountLimit(payload, customer.id)
+      if ((await activeCount(payload, customer.id, { kind, id })) >= max) {
+        return fail(400, `An account can have up to ${max} live or waiting listings. Hide or delete one first.`)
       }
       await payload.update({ collection, id, data: { status: 'pending', expiresAt } as never, overrideAccess: true })
       await notifyListing(payload, kind, doc.title ?? '', id, customer, true)

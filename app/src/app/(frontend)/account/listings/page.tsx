@@ -5,7 +5,8 @@ import { redirect } from 'next/navigation'
 import { AccountShell } from '@/components/account/AccountShell'
 import { ListingActions } from '@/components/account/ListingActions'
 import { getCustomer } from '@/lib/account'
-import { ACTIVE_LIMIT, myListings } from '@/lib/listings'
+import { payloadClient } from '@/lib/cabinet'
+import { accountLimit, myListings } from '@/lib/listings'
 import { viewsByDoc } from '@/lib/stats'
 import { mediaUrl } from '@/lib/media'
 import { SITE_TZ } from '@/lib/site'
@@ -48,7 +49,7 @@ const KindIcon = ({ kind }: { kind: 'car' | 'job' }) =>
 export default async function MyListingsPage() {
   const me = await getCustomer()
   if (!me) redirect(`/account/login?next=${encodeURIComponent('/account/listings')}`)
-  const { cars, jobs } = await myListings(me.id)
+  const [{ cars, jobs }, max] = await Promise.all([myListings(me.id), accountLimit(await payloadClient(), me.id)])
   // The owner sees the exact 30-day numbers, without the public threshold.
   const [carViews, jobViews] = await Promise.all([viewsByDoc('car', cars.map((c) => c.id)), viewsByDoc('job', jobs.map((j) => j.id))])
   const rows: Row[] = [...cars.map((doc) => ({ kind: 'car' as const, doc })), ...jobs.map((doc) => ({ kind: 'job' as const, doc }))].sort((a, b) =>
@@ -64,7 +65,7 @@ export default async function MyListingsPage() {
       wide
       intro={
         <>
-          Up to {ACTIVE_LIMIT} listings can be live or waiting for review at once. Each stays up for 30 days.{' '}
+          Up to {max} listings can be live or waiting for review at once. Each stays up for 30 days.{' '}
           <Link href="/account" className="text-brand-navy underline">
             Back to the account
           </Link>
@@ -91,7 +92,7 @@ export default async function MyListingsPage() {
               (client, 16.10.2026: "looks untidy"). Styles: .listings-* in business.css. */}
           <div className="listings-toolbar">
             <div className="listings-toolbar-count">
-              {active} of {ACTIVE_LIMIT} active
+              {active} of {max} active
             </div>
             <div className="listings-toolbar-actions">
               <Link href="/account/listings/new?type=car" className="btn btn-sm">

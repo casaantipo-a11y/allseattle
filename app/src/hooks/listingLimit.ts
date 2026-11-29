@@ -8,6 +8,13 @@ import { packageOfBusiness, plural } from './packageLimits'
 // a private seller's car or a job with just a company name has no package.
 
 /**
+ * Listings anyone may have for free: an account, and a business without a package (client,
+ * 25.11.2026: "15 машин бесплатно" was promised to the dealers). A package below it (Standard, 5)
+ * is meant for other kinds of business and never lowers it; Luxury and Premium raise it.
+ */
+export const FREE_LISTINGS = 15
+
+/**
  * The refusal text when one more listing would pass the business's package limit, else null.
  * `own` is the listing being saved (not counted twice). Shared by the hook below and by the
  * account form, which asks before it stores the photos.
@@ -30,8 +37,11 @@ export async function listingLimitMessage(
     payload.count({ collection: 'car-listings', where: where('car-listings'), req }),
     payload.count({ collection: 'jobs', where: where('jobs'), req }),
   ])
-  if (cars.totalDocs + jobs.totalDocs + 1 <= pkg.maxListings) return null
-  return `${pkg.name} package allows up to ${plural(pkg.maxListings, 'listing')} (car listings and jobs together)`
+  const max = Math.max(FREE_LISTINGS, pkg.maxListings)
+  if (cars.totalDocs + jobs.totalDocs + 1 <= max) return null
+  return pkg.maxListings > FREE_LISTINGS
+    ? `${pkg.name} package allows up to ${plural(max, 'listing')} (car listings and jobs together)`
+    : `A business can have up to ${plural(max, 'listing')} free (car listings and jobs together)`
 }
 
 export const withinListingLimit =
