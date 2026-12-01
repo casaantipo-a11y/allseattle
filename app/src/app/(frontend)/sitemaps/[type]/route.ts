@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation'
 
 import { bizUrl, effectivePackage } from '@/lib/business'
+import { isIndexableCount } from '@/lib/category-seo'
 import {
   getAllBusinesses,
   getBusinessCategories,
+  getCategoryBusinessCounts,
   getNewsCategories,
   getNewsForSitemap,
   getPagesForSitemap,
@@ -39,10 +41,15 @@ async function entries(type: SitemapType): Promise<UrlEntry[]> {
     ]
   }
   if (type === 'businesses') {
-    const [businesses, categories] = await Promise.all([getAllBusinesses(), getBusinessCategories()])
+    const [businesses, categories, counts] = await Promise.all([
+      getAllBusinesses(),
+      getBusinessCategories(),
+      getCategoryBusinessCounts(),
+    ])
     return [
       ...categories
-        .filter((c) => c.slug)
+        // A category page with fewer than MIN_BUSINESSES_TO_INDEX businesses is noindex, so it stays out.
+        .filter((c) => c.slug && isIndexableCount(counts[c.id]))
         .map((c) => ({ loc: absoluteUrl(`/${c.section}/${c.slug}`), changefreq: 'daily', priority: 0.6 })),
       ...businesses
         // Free listings (name and phone only, noindex) stay out of the sitemap.

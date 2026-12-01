@@ -17,7 +17,7 @@ import type {
   SiteSetting,
 } from '@/payload-types'
 
-import type { BusinessFull } from './business'
+import { countBusinessesByCategory, type BusinessFull } from './business'
 import { SITE_TZ, seattleToday } from './site'
 
 // Every public read goes through unstable_cache with a tag. Payload hooks
@@ -337,6 +337,19 @@ export const getAllBusinesses = unstable_cache(
       })
     ).docs.map(asBusiness),
   ['businesses-all'],
+  { tags: ['businesses', 'packages', 'business-categories'], revalidate: HOUR },
+)
+
+/**
+ * Businesses each category page lists, by category id ({ [id]: count }) — see
+ * countBusinessesByCategory. Read by the category pages' robots and by the sitemap; same tags
+ * as the lists they count, so a new business moves a page in or out of the index within the
+ * usual hour, with no code change.
+ */
+export const getCategoryBusinessCounts = unstable_cache(
+  async (): Promise<Record<number, number>> =>
+    countBusinessesByCategory(await getBusinessCategories(), await getAllBusinesses()),
+  ['category-business-counts'],
   { tags: ['businesses', 'packages', 'business-categories'], revalidate: HOUR },
 )
 

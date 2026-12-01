@@ -189,6 +189,29 @@ ported here unchanged (`src/app/(frontend)/styles/`).
   Jobs, Cars (headings ours; the About text was already the About page). Migration
   `20261020_162638_seo_texts` (the generator's R2-column drops removed by hand — see the trap in
   CLAUDE.md).
+- **Directory SEO (01.12.2026)** — the owner's rule: no new pages, only the existing directory,
+  news and events. Category pages of `/directory`, `/shopping`, `/leisure` (one shared code path,
+  `directory/sectionPage.tsx`):
+  - **Threshold.** `MIN_BUSINESSES_TO_INDEX = 3` in `lib/category-seo.ts`, the only place the
+    number is written. A category lists fewer businesses → `robots: noindex, follow` and it is not in
+    `sitemaps/businesses.xml`. The count is what the page lists (children included, free listings
+    too): `countBusinessesByCategory` (`lib/business.ts`), cached as `getCategoryBusinessCounts`
+    (`lib/queries.ts`, tags `businesses`/`packages`/`business-categories`, one hour). The category
+    tree's counts, the robots and the sitemap read the same function. A third business moves a page
+    into the index and the sitemap on its own within the hour. Search (`?q`) stays `noindex, follow`.
+  - **Title and H1.** `CATEGORY_PHRASE` (`lib/category-seo.ts`, slug → the phrase an American
+    searches: "Plumbers", "House Cleaning Services") gives the title "<phrase> in Seattle, WA" (+ the
+    site's `| AllSeattle`) and the visible h1 "<phrase> in Seattle". Section pages keep their
+    headings; a category without a phrase keeps its plain name (and the twin-name rule). Every
+    category has one — **a new category needs its line in the map**, and phrases must stay unique (two
+    pages must not share a title).
+  - **Intro texts.** Stored in the category's own `description` field (no schema change); the page
+    shows it above the list and uses it as the Google description — the first sentence only when the
+    whole text is over 160 characters (`metaDescriptionOf`). The 32 texts of the categories that had
+    3+ businesses on 01.12.2026 are in `src/scripts/data/seo-category-texts.json`, written by
+    `src/scripts/seo-category-texts.ts` (looks only; `SEO_TEXTS_YES=1` saves; keeps a text the team
+    wrote unless `SEO_TEXTS_OVERWRITE=1`; one-off, not in `package.json` or `scripts/prod.mjs`).
+    Later texts: write them in the admin (Business categories → Description).
   Second batch (same day): an optional **SEO title** per section (`metaTitle` → the page title,
   `{ absolute }`, without the "| AllSeattle" template — the client's titles carry their own) and an
   **Advertising** tab (block at the bottom of /advertise). Filled for Advertising, Shopping,

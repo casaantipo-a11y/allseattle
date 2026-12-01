@@ -12,7 +12,8 @@ import { StatsWidget } from '@/components/home'
 import { Svg, UI_ICONS } from '@/components/icons'
 import { LiveBizSearch } from '@/components/LiveBizSearch'
 import type { Section } from '@/collections/BusinessCategories'
-import { compareBusinesses, withDescendants } from '@/lib/business'
+import { compareBusinesses, countBusinessesByCategory, withDescendants } from '@/lib/business'
+import { categoryHeading } from '@/lib/category-seo'
 import { getAllBusinesses, getBusinessCategories } from '@/lib/queries'
 import { getViews30, publicViews } from '@/lib/stats'
 import { getSiteStats } from '@/lib/queries-phase3'
@@ -108,12 +109,10 @@ export async function BusinessSection({
     )
   const inSection = allBusinesses.filter((b) => catIds(b).some((id) => sectionIds.has(id)))
 
-  // Counts include businesses of child categories.
-  const counts = new Map<number, number>()
-  for (const c of categories) {
-    const ids = withDescendants(categories, c.id)
-    counts.set(c.id, inSection.filter((b) => catIds(b).some((id) => ids.has(id))).length)
-  }
+  // Counts include businesses of child categories (the same function the page's robots and the
+  // sitemap use, so a page's "indexable" can never disagree with what it shows).
+  const countsById = countBusinessesByCategory(categories, allBusinesses)
+  const counts = new Map<number, number>(categories.map((c) => [c.id, countsById[c.id] ?? 0]))
 
   const scope = active ? withDescendants(categories, active.id) : sectionIds
   const needle = q.trim().toLowerCase()
@@ -165,7 +164,7 @@ export async function BusinessSection({
           <div className={`section-head dir-head--${section}${section === 'directory' ? '' : ' section-head--snug'}`}>
             <div>
               <span className="eyebrow">{meta.eyebrow}</span>
-              <h1>{active ? active.name : meta.title}</h1>
+              <h1>{active ? categoryHeading(active.slug, active.name) : meta.title}</h1>
             </div>
           </div>
 

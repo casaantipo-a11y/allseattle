@@ -71,6 +71,30 @@ export function withDescendants(categories: BusinessCategory[], rootId: number):
   return ids
 }
 
+/**
+ * How many businesses each category page lists, by category id: the businesses of the section
+ * whose categories include the category or anything under it. The directory's list, its category
+ * tree counts, the page's robots and the sitemap all read this one function, so they cannot disagree.
+ */
+export function countBusinessesByCategory(
+  categories: BusinessCategory[],
+  businesses: { categories: unknown[] }[],
+): Record<number, number> {
+  const catIds = (b: { categories: unknown[] }) =>
+    (b.categories ?? []).map((c) => (typeof c === 'object' && c ? (c as { id: number }).id : (c as number)))
+  const counts: Record<number, number> = {}
+  for (const section of new Set(categories.map((c) => c.section))) {
+    const inSectionCats = categories.filter((c) => c.section === section)
+    const sectionIds = new Set(inSectionCats.map((c) => c.id))
+    const inSection = businesses.filter((b) => catIds(b).some((id) => sectionIds.has(id)))
+    for (const c of inSectionCats) {
+      const ids = withDescendants(inSectionCats, c.id)
+      counts[c.id] = inSection.filter((b) => catIds(b).some((id) => ids.has(id))).length
+    }
+  }
+  return counts
+}
+
 export const bizPath = (slug: string | null | undefined) => `/biz/${slug ?? ''}`
 
 /**

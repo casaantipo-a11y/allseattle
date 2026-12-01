@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
 import type { Section } from '@/collections/BusinessCategories'
+import { categoryPhrase, isIndexableCount, metaDescriptionOf } from '@/lib/category-seo'
 import { pageNumber } from '@/lib/page-number'
-import { getBusinessCategories } from '@/lib/queries'
+import { getBusinessCategories, getCategoryBusinessCounts } from '@/lib/queries'
 import { seoDescription, seoTitle } from '@/lib/seo-texts'
 
 import { BusinessSection, SECTION_META } from './BusinessSection'
@@ -44,15 +45,23 @@ export async function sectionMetadata(section: Section, searchParams: SP, params
   }
   const twin = category && all.some((c) => c.section === section && c.id !== category.id && c.name === category.name)
   const name = category ? (twin && parentName() ? `${category.name} (${parentName()})` : category.name) : ''
-  const title = category ? `${name} in Seattle` : meta.title
+  // Directory SEO (01.12.2026): the title and description use the phrase people search for
+  // ("Plumbers", "House Cleaning Services"); a category without one keeps its name (lib/category-seo.ts).
+  const phrase = categoryPhrase(category?.slug)
+  const title = category ? (phrase ? `${phrase} in Seattle, WA` : `${name} in Seattle`) : meta.title
+  // A category with fewer than MIN_BUSINESSES_TO_INDEX businesses is not worth a place in the index
+  // (Search Console: dozens of empty pages "Discovered / Crawled – currently not indexed").
+  const thin = category ? !isIndexableCount((await getCategoryBusinessCounts())[category.id]) : false
   return {
     title: page > 1 ? `${title} — page ${page}` : category || sp.q ? title : await seoTitle(section, title),
     description: category
-      ? category.description || `${name} in Seattle: ${CATEGORY_LINE[section]}`
+      ? category.description
+        ? metaDescriptionOf(category.description)
+        : `${phrase ?? name} in Seattle: ${CATEGORY_LINE[section]}`
       : await seoDescription(section, DESCRIPTIONS[section]),
     alternates: { canonical: page > 1 ? `${path}?page=${page}` : path },
-    // Search results are not pages of their own.
-    ...(sp.q ? { robots: { index: false, follow: true } } : {}),
+    // Search results are not pages of their own; neither is a category that is nearly empty.
+    ...(sp.q || thin ? { robots: { index: false, follow: true } } : {}),
   }
 }
 
