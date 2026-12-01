@@ -219,6 +219,16 @@ Build note (12.10.2026): `sectionStaticParams` pre-renders only categories that 
 connections ("too many clients") and gains nothing for an empty page; the rest render on first
 visit and are cached like the others.
 
+**App Directory, 01.12.2026 (SEO): the category page's h1 is longer.** On a category it reads
+"<search phrase> in Seattle" (`categoryHeading`, `lib/category-seo.ts`; "Plumbers in Seattle", "Marketing &
+Advertising Agencies in Seattle" — the longest), not the bare name. The section pages keep "Find a Seattle
+business" / "Shop local in Seattle" / "Leisure in Seattle". CSS did not change: the head's offsets and the
+h1 clamp stay. Measured on the longest (`/directory/marketing-advertising`, headless Edge, 01.12.2026): h1
+rect 375 → x16 y625.9 w343 **h108 (3 lines)**, its bottom 8px above `.dir-main`; 768 → x24 w704 h36.9, one
+line; 1440 → x32 y639.7 w1345 h57.6, one line, bottom 10px above the rails (they start at y707.3), 187px
+below the photo banner (bottom 452). No horizontal overflow, no console errors. A category page under 3
+businesses is `noindex, follow` and stays out of the sitemap (`app/README.md`, "Directory SEO").
+
 **App /advertise, 15.10.2026:** the head is `.section-intro`, not `.section-head`, so the shared
 16px eyebrow drop never reached it — "Advertise on AllSeattle" stood 19–23px above "Placement
 packages" against 3–7 elsewhere. `[data-page="advertise"] .section-intro .eyebrow` (pricing.css)

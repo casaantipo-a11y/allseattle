@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "restaurants-food",
+    "name": "Restaurants & Food",
+    "count": 69,
+    "description": "Browse Restaurants & Food listings in Seattle, from cafes and bakeries to catering and grocery stores. Each listing shows the company's address and phone number, and you can open it for opening hours, photos and its place on the map."
+  },
+  {
+    "slug": "automotive",
+    "name": "Automotive",
+    "count": 65,
+    "description": "Browse Automotive Services in Seattle, including car dealers, repair shops, car wash, towing and more. Every listing shows the company's address and phone number, and you can open it for opening hours, photos and its place on the map."
+  },
+  {
+    "slug": "home-remodeling",
+    "name": "Home & Remodeling",
+    "count": 16,
+    "description": "Compare Home Remodeling Services in Seattle, from general contractors and painters to plumbing, roofing and flooring. Browse local companies with their addresses and phone numbers, then open a listing for opening hours, photos and a map location."
+  },
+  {
+    "slug": "cleaning",
+    "name": "Cleaning",
+    "count": 14,
+    "description": "Find House Cleaning Services in Seattle from local companies, with addresses and phone numbers listed in one place. Open any listing to see opening hours, photos and where the company is on the map, then call to ask about the service you need."
+  },
+  {
+    "slug": "car-dealers",
+    "name": "Car Dealers",
+    "count": 13,
+    "description": "See Car Dealerships in Seattle, with each local dealer's address and phone number listed on one page. Open a listing for opening hours, photos and a map location, and use the search box to find the dealer you want."
+  },
+  {
+    "slug": "real-estate",
+    "name": "Real Estate",
+    "count": 11,
+    "description": "Browse Real Estate Services in Seattle, including agents, agencies, rentals, property management and home builders. Each listing gives the company's address and phone number, and you can open it to see opening hours, photos and where the office is on the map."
+  },
+  {
+    "slug": "business-services",
+    "name": "Business Services",
+    "count": 11,
+    "description": "Find Business Services in Seattle, from attorneys and accountants to insurance, consulting and IT companies. Local companies are listed with their addresses and phone numbers, and each listing opens to opening hours, photos and a map."
+  },
+  {
+    "slug": "shopping-retail",
+    "name": "Shopping & Retail",
+    "count": 11,
+    "description": "Browse Shopping & Retail Stores in Seattle, including clothing, shoes, electronics, furniture, jewelry and gifts. Every store is listed with its address and phone number, and its page shows opening hours, photos and where to find it on the map."
+  },
+  {
+    "slug": "pizzeria",
+    "name": "Pizzeria",
+    "count": 10,
+    "description": "Browse Pizza Places in Seattle and see each local pizzeria's address and phone number in one list. Open a listing to check opening hours, see photos and find the place on the map before you go."
+  },
+  {
+    "slug": "attorneys",
+    "name": "Attorneys",
+    "count": 10,
+    "description": "Find Attorneys in Seattle and compare local law offices by address and phone number in one list. Open a listing for opening hours, photos and a map location, and use the search box to narrow the list by name or address."
+  },
+  {
+    "slug": "auto-repair-service",
+    "name": "Auto Repair & Service",
+    "count": 10,
+    "description": "Browse Auto Repair Shops in Seattle with each garage's address and phone number listed in one place. Open a listing to see opening hours, photos and where the shop is on the map, then call to ask about the repair you need."
+  },
+  {
+    "slug": "coffee-shops",
+    "name": "Coffee Shops",
+    "count": 10,
+    "description": "Browse Coffee Shops in Seattle and see each place's address and phone number in one list. Open a listing for opening hours, photos and a map location to plan your next visit, or search the list by name or street."
+  },
+  {
+    "slug": "bakeries",
+    "name": "Bakeries",
+    "count": 10,
+    "description": "Find Bakeries in Seattle, with local shops listed by address and phone number on one page. Open a listing to check opening hours, see photos and locate the bakery on the map before you visit."
+  },
+  {
+    "slug": "fast-food",
+    "name": "Fast Food",
+    "count": 10,
+    "description": "Browse Fast Food Restaurants in Seattle with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to find a place by name or street."
+  },
+  {
+    "slug": "auto-detailing",
+    "name": "Auto Detailing",
+    "count": 10,
+    "description": "Find Auto Detailing in Seattle from local companies, with addresses and phone numbers listed together. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about the service you want."
+  },
+  {
+    "slug": "grocery",
+    "name": "Grocery",
+    "count": 10,
+    "description": "Browse Grocery Shops in Seattle and see each store's address and phone number in one place. Open a listing for opening hours, photos and a map location, or search the list by name or street."
+  },
+  {
+    "slug": "catering",
+    "name": "Catering",
+    "count": 10,
+    "description": "Compare Catering Services in Seattle, with local companies listed by address and phone number. Open a listing to see photos, opening hours and where the company is on the map, then contact it about your event."
+  },
+  {
+    "slug": "grocery-stores",
+    "name": "Grocery Stores",
+    "count": 10,
+    "description": "Find Grocery Stores in Seattle, with each local store's address and phone number on one page. Open a listing for opening hours, photos and a map location, or use the search box to look for a store by name or street."
+  },
+  {
+    "slug": "coffee-shop",
+    "name": "Coffee Shop",
+    "count": 10,
+    "description": "Browse Places for Coffee in Seattle, with each venue's address and phone number listed in one place. Open a listing to check opening hours, see photos and find the spot on the map before you head out."
+  },
+  {
+    "slug": "car-rentals",
+    "name": "Car Rentals",
+    "count": 9,
+    "description": "Compare Car Rental Companies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then call the company to ask about renting a car."
+  },
+  {
+    "slug": "towing",
+    "name": "Towing",
+    "count": 9,
+    "description": "Find Towing Services in Seattle with each local company's address and phone number in one list. Open a listing for opening hours, photos and a map location, then call the company you choose to ask about its towing and other services."
+  },
+  {
+    "slug": "travel-tourism",
+    "name": "Travel & Tourism",
+    "count": 9,
+    "description": "Browse Travel & Tourism Services in Seattle, including hotels, tours, vacation rentals, travel agencies and car rental companies. Each company is listed with its address and phone number, and its page adds opening hours, photos and a map."
+  },
+  {
+    "slug": "car-rental",
+    "name": "Car Rental",
+    "count": 9,
+    "description": "Find Car Rental in Seattle, with local companies listed by address and phone number on one page. Open a listing to see opening hours, photos and where the office is on the map before you go."
+  },
+  {
+    "slug": "restaurants",
+    "name": "Restaurants",
+    "count": 8,
+    "description": "Browse Restaurants in Seattle and see each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a restaurant by name or street."
+  },
+  {
+    "slug": "pet-training",
+    "name": "Pet Training",
+    "count": 8,
+    "description": "Find Pet Training in Seattle from local companies, with addresses and phone numbers listed in one place. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about its services."
+  },
+  {
+    "slug": "pets-animals",
+    "name": "Pets & Animals",
+    "count": 8,
+    "description": "Browse Pet Services in Seattle, including veterinary clinics, grooming, pet stores, boarding and training. Each company is listed with its address and phone number, and you can open a listing to see opening hours, photos and where it is on the map."
+  },
+  {
+    "slug": "restaurant",
+    "name": "Restaurant",
+    "count": 8,
+    "description": "Browse local restaurants in Seattle and decide where to eat, with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a place by name or street."
+  },
+  {
+    "slug": "real-estate-agencies",
+    "name": "Real Estate Agencies",
+    "count": 7,
+    "description": "Find Real Estate Agencies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then contact the agency about what you need."
+  },
+  {
+    "slug": "auto-parts",
+    "name": "Auto Parts",
+    "count": 6,
+    "description": "Browse Auto Parts Stores in Seattle with each shop's address and phone number in one list. Open a listing to check opening hours, see photos and find the store on the map before you stop by."
+  },
+  {
+    "slug": "car-wash",
+    "name": "Car Wash",
+    "count": 5,
+    "description": "Find a Car Wash in Seattle, with local businesses listed by address and phone number on one page. Open a listing for opening hours, photos and a map location, or search the list by name or street."
+  },
+  {
+    "slug": "tires-tire-shops",
+    "name": "Tires & Tire Shops",
+    "count": 4,
+    "description": "Browse Tire Shops in Seattle, with each local shop's address and phone number in one list. Open a listing for opening hours, photos and a map location, then call ahead to ask about the service you need."
+  },
+  {
+    "slug": "auto-glass",
+    "name": "Auto Glass",
+    "count": 4,
+    "description": "Find Auto Glass Repair in Seattle from local companies, with addresses and phone numbers listed together. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about your vehicle."
+  }
+]
