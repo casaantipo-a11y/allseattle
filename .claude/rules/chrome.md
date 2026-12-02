@@ -289,6 +289,10 @@ unchanged (32px pill at 1440, 44px on phones).
 copyright colour (#8695a6) and "Alexander" bold #c9d3de, accent on hover (a `</>` icon and pure white were tried and dropped) — the plain grey line
 "looked poor". Same place and link (WhatsApp) as below.
 
+**App footer, 02.12.2026 (client):** the credit reads "Developed by City Space Media", plain
+text (a `<span>`, no WhatsApp link, no hover change), same classes, place and size — the
+developer's name is off the site. Older notes below that say "Alexander" describe the look only.
+
 **App footer, 16.10.2026 (client: "not a famous company — smaller, quieter"):** the credit is a
 plain text link "Developed by Alexander" (no pill, no icon; still WhatsApp), 14px, `#5f6f82`
 (hover `#c9d3de`), in its old place under the copyright (`.footer-copy-stack`): centred under it
