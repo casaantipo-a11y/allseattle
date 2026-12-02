@@ -546,7 +546,8 @@
   color: #c9d3de;
 }
 
-.site-footer .footer-credit:hover .footer-credit-name {
+/* Только у ссылки: с 02.12.2026 подпись — простой текст и не подсвечивается. */
+.site-footer a.footer-credit:hover .footer-credit-name {
   color: var(--color-accent);
 }
 

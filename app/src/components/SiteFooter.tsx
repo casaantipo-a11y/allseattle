@@ -99,9 +99,9 @@ export async function SiteFooter() {
           <p>
             &copy; {year} {footer.copyright || 'AllSeattle. All rights reserved.'}
           </p>
-          <a href="https://wa.me/380958191272" target="_blank" rel="noopener" className="footer-credit">
-            Developed by&nbsp;<span className="footer-credit-name">Alexander</span>
-          </a>
+          <span className="footer-credit">
+            Developed by&nbsp;<span className="footer-credit-name">City Space Media</span>
+          </span>
           {metaLinks.length ? (
             <ul className="fc-meta">
               {metaLinks.map((l) => (
@@ -125,10 +125,12 @@ export async function SiteFooter() {
               {/* Developer credit under the copyright, as before, but a small quiet link instead
                   of the WhatsApp pill (client, 16.10.2026). Lives in code, not in the Footer
                   global — it is not the owner's content. 18.10.2026: the name brighter than
-                  "Developed by" (client: the plain grey line looked poor; a </> icon came and went). */}
-              <a href="https://wa.me/380958191272" target="_blank" rel="noopener" className="footer-credit">
-                Developed by&nbsp;<span className="footer-credit-name">Alexander</span>
-              </a>
+                  "Developed by" (client: the plain grey line looked poor; a </> icon came and went).
+                  02.12.2026 (client): City Space Media instead of the developer's name, plain text
+                  without the WhatsApp link. */}
+              <span className="footer-credit">
+                Developed by&nbsp;<span className="footer-credit-name">City Space Media</span>
+              </span>
             </div>
           </div>
         </div>
