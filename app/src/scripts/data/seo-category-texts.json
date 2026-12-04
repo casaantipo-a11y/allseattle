@@ -108,7 +108,7 @@
     "slug": "grocery",
     "name": "Grocery",
     "count": 10,
-    "description": "Grocery stores and food markets around Seattle — supermarkets, international markets and small shops for everyday groceries.\n\nUse the list below to find a store near you, compare opening hours and see what each one carries. Open any listing for the address and phone number.",
+    "description": "Find grocery stores in Seattle for your weekly shopping — supermarkets, international markets, organic stores and neighborhood shops.\n\nA weekly grocery run in Seattle can look very different depending on where you shop. Big supermarkets carry everything in one trip, warehouse stores make sense for large families and stocking up, and smaller neighborhood stores save a drive when you only need a few things.\n\nSeattle’s international markets are worth a visit even when you are not looking for anything specific. Asian, Eastern European, Latin American and Middle Eastern stores carry ingredients, snacks and household goods a regular supermarket does not have, often with a wider choice of produce and spices.\n\nMany stores offer delivery or curbside pickup, weekly flyers and loyalty programs. Open any store below for its address, phone number and opening hours.",
     "replaces": "Browse Grocery Shops in Seattle and see each store's address and phone number in one place. Open a listing for opening hours, photos and a map location, or search the list by name or street."
   },
   {
@@ -129,14 +129,14 @@
     "slug": "coffee-shop",
     "name": "Coffee Shop",
     "count": 10,
-    "description": "More Seattle coffee spots — cafes and espresso bars in different neighborhoods, with addresses and opening hours.\n\nWhether you need a quick espresso on the way to work or a quiet place for an afternoon meeting, check the list below and open any listing for directions and hours.",
+    "description": "Find coffee shops in Seattle to sit down and stay a while — cozy cafes, espresso bars and places to meet friends, read or work.\n\nCoffee is part of everyday life in Seattle, and the city offers much more than a quick cup to go. Independent cafes roast their own beans, espresso and pour-over bars take brewing seriously, and many neighborhood spots work as a living room for the people who live nearby.\n\nIf you plan to stay, check what the place is like before you go: some cafes have plenty of seats, outlets and Wi-Fi for working, others are small and better for a short visit or a chat with a friend. Many host live music, art shows or open mic nights in the evening.\n\nWeekend mornings are the busiest time almost everywhere. Open any coffee shop below for its address, hours and directions.",
     "replaces": "Browse Places for Coffee in Seattle, with each venue's address and phone number listed in one place. Open a listing to check opening hours, see photos and find the spot on the map before you head out."
   },
   {
     "slug": "car-rentals",
     "name": "Car Rentals",
     "count": 9,
-    "description": "Car rental companies in Seattle and near Sea-Tac Airport — daily and weekly rentals for trips in and around the city.\n\nCompare the rental companies below, check their locations and hours, and call ahead to confirm a car is available, especially in summer and over the holidays.",
+    "description": "Find car rentals in Seattle for travelers — pick up a car at Sea-Tac Airport or in the city for trips to the mountains, the coast and beyond.\n\nA rental car is the easiest way to see what lies outside the city. Mount Rainier, the Olympic Peninsula, the North Cascades and the ferries to the San Juan Islands are all within a few hours’ drive, and most of them are hard to reach without a car.\n\nWhen you book, check where you pick up and return the car, whether you can drop it off in another city and what the rental includes in mileage and insurance. If you plan to take a ferry, cross into Canada or drive the mountain passes in winter, ask about the company’s rules first — Washington can require traction tires or chains on the passes.\n\nBook early for summer and the holidays, when demand from visitors is highest. Open any company below for locations, hours and contacts.",
     "replaces": "Compare Car Rental Companies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then call the company to ask about renting a car."
   },
   {
@@ -185,7 +185,7 @@
     "slug": "restaurant",
     "name": "Restaurant",
     "count": 8,
-    "description": "More restaurants across Seattle — neighborhood places for lunch, dinner and family meals, with addresses and phone numbers.\n\nCheck the list below, open any restaurant for hours and directions, and call ahead if you are coming with a larger group.",
+    "description": "Find restaurants in Seattle for a night out — date-night spots, places with a view, group dinners and celebrations.\n\nGoing out to eat is one of the easiest ways to enjoy Seattle. Waterfront and rooftop restaurants come with views of Elliott Bay and the Olympic Mountains, neighborhoods like Capitol Hill, Ballard and Fremont are full of small places worth discovering, and many restaurants add happy hour, live music or a seasonal menu.\n\nFor a birthday, an anniversary or dinner with a larger group, reserve ahead: popular places fill up on Friday and Saturday evenings, and some ask large groups to choose a set menu. If you have dietary needs, call and ask before you go.\n\nOpen any restaurant below for its address, hours and directions.",
     "replaces": "Browse local restaurants in Seattle and decide where to eat, with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a place by name or street."
   },
   {
