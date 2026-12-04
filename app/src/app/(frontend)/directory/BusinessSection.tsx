@@ -289,13 +289,23 @@ export async function BusinessSection({
       {/* A category's longer text (paragraphs after the first, split on blank lines) at the
           bottom, in the same quiet block as the section's SEO text — so the businesses stay
           at the top of the page (category texts, 04.12.2026). First page only. */}
-      {active && more.length && page === 1 && !needle ? (
+      {/* A paragraph written as "## Heading" is a heading (the block's own, phrased the way people
+          search; 04.12.2026) — the first one replaces the default "About …". The owners' line under
+          the text is code, so its link is real. */}
+      {active && more.length > 0 && page === 1 && !needle ? (
         <div className="container seo-text-wrap">
-          <section className="seo-text" aria-label={`About ${categoryHeading(active.slug, active.name)}`}>
-            <h2>About {categoryHeading(active.slug, active.name)}</h2>
-            {more.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+          <section className="seo-text">
+            {more[0].startsWith('## ') ? null : <h2>About {categoryHeading(active.slug, active.name)}</h2>}
+            {more.map((p, i) =>
+              p.startsWith('## ') ? <h2 key={i}>{p.slice(3).trim()}</h2> : <p key={i}>{p}</p>,
+            )}
+            <p>
+              Is your business missing from this list?{' '}
+              <Link href="/add-business" className="underline">
+                Add it to AllSeattle
+              </Link>
+              .
+            </p>
           </section>
         </div>
       ) : null}

@@ -236,6 +236,12 @@ rest render after `</section>` as `.container.seo-text-wrap > section.seo-text` 
 stylesheets and the businesses are not pushed down. First page only, not on a search. Measured on
 `/directory/car-dealers` at 1440 (local, 04.12.2026): block x32 w1361 h241.7, 16px above the
 footer; no overflow, no console errors.
+Same day, second round: a paragraph written as `## Heading` is an h2 (the 32 texts each start their
+block with one, phrased like a search — "How to choose a cleaning service in Seattle"; without one
+the block keeps "About …"), and the block always ends with the owners line "Is your business
+missing from this list? Add it to AllSeattle." (`a.underline` to /add-business, code, not text).
+The texts no longer say "below" (the block sits under the list) and name nearby cities only where
+the category has businesses there (live addresses, 04.12.2026).
 
 **App /advertise, 15.10.2026:** the head is `.section-intro`, not `.section-head`, so the shared
 16px eyebrow drop never reached it — "Advertise on AllSeattle" stood 19–23px above "Placement

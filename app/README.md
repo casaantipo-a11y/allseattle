@@ -218,7 +218,9 @@ ported here unchanged (`src/app/(frontend)/styles/`).
     and no search only), so the businesses stay at the top. The 32 texts in the JSON now have 2–4
     paragraphs, no prices and no company names (owner, 04.12.2026); each entry's `replaces` holds
     the 01.12 intro, and the script swaps a category still holding exactly that text and keeps any
-    other wording.
+    other wording. A paragraph starting with `## ` is shown as a heading (each of the 32 has one,
+    e.g. "How to choose a cleaning service in Seattle"; none means "About …"), and the block ends
+    with a line inviting owners to /add-business.
     **The other 100 (04.12.2026, owner: "the description isn't everywhere").** One sentence each for
     every category that had no description (all sections, Shopping and Leisure included), in
     `src/scripts/data/seo-category-intros.json`; same script with
