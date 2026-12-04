@@ -4,7 +4,10 @@
  * 01.12.2026) into the categories' `description` field, which the category page shows above the
  * list and uses as its Google description. It looks first and changes nothing; with
  * SEO_TEXTS_YES=1 it saves. Only `description` is touched, and a category that already has a
- * different text is left alone (the team's own wording wins) unless SEO_TEXTS_OVERWRITE=1.
+ * different text is left alone (the team's own wording wins) unless SEO_TEXTS_OVERWRITE=1 —
+ * except the entry's own earlier version (`replaces`), which is updated.
+ * Since 04.12.2026 the texts have paragraphs (blank lines): the first is the intro above the list
+ * and the Google description, the rest is shown under the list (BusinessSection.tsx).
  * Safe to run again.
  *
  * Run (no package.json script, on purpose — one-off):
@@ -22,7 +25,9 @@ import { revalidateSite } from './revalidate-site'
 
 const log = (m: string) => console.log(`[seo-category-texts] ${m}`)
 
-type Entry = { slug: string; name: string; count: number; description: string }
+// `replaces`: the text this entry supersedes (the 01.12.2026 intro). A category still holding
+// exactly that text is ours and gets the new one; any other text is the team's and is kept.
+type Entry = { slug: string; name: string; count: number; description: string; replaces?: string }
 
 async function run() {
   const apply = process.env.SEO_TEXTS_YES === '1'
@@ -46,7 +51,7 @@ async function run() {
       same++
       continue
     }
-    if (cat.description && !overwrite) {
+    if (cat.description && cat.description !== e.replaces && !overwrite) {
       log(`#${cat.id} ${e.slug}: has its own text — kept (SEO_TEXTS_OVERWRITE=1 replaces it)`)
       kept++
       continue
