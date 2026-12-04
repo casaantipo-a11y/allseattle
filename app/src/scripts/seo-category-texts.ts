@@ -9,6 +9,8 @@
  * Since 04.12.2026 the texts have paragraphs (blank lines): the first is the intro above the list
  * and the Google description, the rest is shown under the list (BusinessSection.tsx).
  * Safe to run again.
+ * SEO_TEXTS_FILE picks another data file: src/scripts/data/seo-category-intros.json (04.12.2026) holds
+ * a one-sentence intro for each of the 100 categories that had none — it fills empty ones only.
  *
  * Run (no package.json script, on purpose — one-off):
  *   npx cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seo-category-texts.ts
@@ -27,12 +29,12 @@ const log = (m: string) => console.log(`[seo-category-texts] ${m}`)
 
 // `replaces`: the text this entry supersedes (the 01.12.2026 intro). A category still holding
 // exactly that text is ours and gets the new one; any other text is the team's and is kept.
-type Entry = { slug: string; name: string; count: number; description: string; replaces?: string }
+type Entry = { slug: string; name: string; count?: number; description: string; replaces?: string }
 
 async function run() {
   const apply = process.env.SEO_TEXTS_YES === '1'
   const overwrite = process.env.SEO_TEXTS_OVERWRITE === '1'
-  const entries: Entry[] = JSON.parse(readFileSync(path.resolve('src/scripts/data/seo-category-texts.json'), 'utf8'))
+  const entries: Entry[] = JSON.parse(readFileSync(path.resolve(process.env.SEO_TEXTS_FILE || 'src/scripts/data/seo-category-texts.json'), 'utf8'))
   const payload = await getPayload({ config })
   const cats = (await payload.find({ collection: 'business-categories', limit: 1000, depth: 0, pagination: false })).docs
 

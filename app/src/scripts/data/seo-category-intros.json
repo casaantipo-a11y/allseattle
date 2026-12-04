@@ -1,0 +1,502 @@
+[
+  {
+    "slug": "kids-swimming-pools",
+    "name": "Kids Swimming Pools",
+    "description": "Find swimming pools and swim lessons for kids in Seattle, from first lessons to swim teams."
+  },
+  {
+    "slug": "pub",
+    "name": "Pub",
+    "description": "Find pubs in Seattle for a pint, pub food, trivia nights and watching the game with friends."
+  },
+  {
+    "slug": "moving-services",
+    "name": "Moving Services",
+    "description": "Find moving companies in Seattle for local and long-distance moves, packing, storage and moving help."
+  },
+  {
+    "slug": "veterinary-clinics",
+    "name": "Veterinary Clinics",
+    "description": "Find veterinarians and animal hospitals in Seattle for checkups, vaccines, surgery and emergency pet care."
+  },
+  {
+    "slug": "jobs-careers",
+    "name": "Jobs & Careers",
+    "description": "Find jobs and career services in Seattle — employers, job boards and help with resumes and job searches."
+  },
+  {
+    "slug": "hotels",
+    "name": "Hotels",
+    "description": "Find hotels in Seattle — downtown, near the waterfront and close to Sea-Tac Airport, with addresses and contacts."
+  },
+  {
+    "slug": "cinemas",
+    "name": "Cinemas",
+    "description": "Find movie theaters in Seattle for new releases, independent films, IMAX and classic screenings."
+  },
+  {
+    "slug": "daycares",
+    "name": "Daycares",
+    "description": "Find daycares and child care centers in Seattle for infants, toddlers and preschool-age children."
+  },
+  {
+    "slug": "clothing-stores",
+    "name": "Clothing",
+    "description": "Find clothing stores in Seattle — boutiques, everyday fashion, outerwear for the rainy season and local designers."
+  },
+  {
+    "slug": "general-contractors",
+    "name": "General Contractors",
+    "description": "Find general contractors in Seattle for remodels, additions, repairs and new construction, from planning to finished work."
+  },
+  {
+    "slug": "real-estate-agents",
+    "name": "Real Estate Agents",
+    "description": "Find real estate agents in Seattle who help you buy or sell a home, condo or townhouse and guide you through the deal."
+  },
+  {
+    "slug": "books-media",
+    "name": "Books & Media",
+    "description": "Find bookstores and media shops in Seattle for new and used books, comics, records and games."
+  },
+  {
+    "slug": "beauty-salons",
+    "name": "Beauty Salons",
+    "description": "Find beauty salons in Seattle for haircuts, coloring, styling, makeup and other beauty treatments, with addresses and hours."
+  },
+  {
+    "slug": "dry-cleaning",
+    "name": "Dry Cleaning",
+    "description": "Find dry cleaners in Seattle for dry cleaning, laundry, alterations and garment care."
+  },
+  {
+    "slug": "pet-grooming",
+    "name": "Pet Grooming",
+    "description": "Find pet groomers in Seattle for baths, haircuts, nail trims and grooming for dogs and cats."
+  },
+  {
+    "slug": "staffing-agencies",
+    "name": "Staffing Agencies",
+    "description": "Find staffing agencies in Seattle for temporary, contract and permanent jobs, and for businesses hiring staff."
+  },
+  {
+    "slug": "tours-excursions",
+    "name": "Tours & Excursions",
+    "description": "Find tours and excursions in Seattle — city tours, harbor cruises, food tours and day trips out of the city."
+  },
+  {
+    "slug": "bowling",
+    "name": "Bowling",
+    "description": "Find bowling alleys in Seattle for open bowling, leagues, birthday parties and group events."
+  },
+  {
+    "slug": "preschools",
+    "name": "Preschools",
+    "description": "Find preschools in Seattle that prepare young children for kindergarten through play, learning and routine."
+  },
+  {
+    "slug": "shoes",
+    "name": "Shoes",
+    "description": "Find shoe stores in Seattle for everyday shoes, boots, sneakers and rain-ready footwear for the whole family."
+  },
+  {
+    "slug": "accounting",
+    "name": "Accounting",
+    "description": "Find accountants in Seattle for bookkeeping, payroll, financial statements and accounting for small businesses."
+  },
+  {
+    "slug": "painting",
+    "name": "Painting",
+    "description": "Find house painters in Seattle for interior and exterior painting, cabinet refinishing and prep work that lasts in a wet climate."
+  },
+  {
+    "slug": "barbershops",
+    "name": "Barbershops",
+    "description": "Find barbershops in Seattle for men’s haircuts, fades, beard trims and hot towel shaves, with walk-in and appointment options."
+  },
+  {
+    "slug": "cafes",
+    "name": "Cafes",
+    "description": "Find cafes in Seattle for breakfast, brunch, light lunches, desserts and a quiet place to sit, with addresses and hours."
+  },
+  {
+    "slug": "comedy",
+    "name": "Comedy",
+    "description": "Find comedy in Seattle — comedy clubs and venues with stand-up, improv and open mic nights."
+  },
+  {
+    "slug": "cinema",
+    "name": "Cinema",
+    "description": "Find cinemas in Seattle for new releases, independent films and special screenings."
+  },
+  {
+    "slug": "clothing",
+    "name": "Clothing",
+    "description": "Shop clothing in Seattle — local boutiques, vintage stores and everyday fashion, with addresses and hours."
+  },
+  {
+    "slug": "appliance-repair",
+    "name": "Appliance Repair",
+    "description": "Find appliance repair in Seattle for washers, dryers, refrigerators, dishwashers and ovens."
+  },
+  {
+    "slug": "pet-stores",
+    "name": "Pet Stores",
+    "description": "Find pet stores in Seattle for food, treats, toys and supplies for dogs, cats and other pets."
+  },
+  {
+    "slug": "language-schools",
+    "name": "Language Schools",
+    "description": "Find language schools in Seattle for English classes, foreign languages, conversation practice and exam prep."
+  },
+  {
+    "slug": "vacation-rentals",
+    "name": "Vacation Rentals",
+    "description": "Find vacation rentals in Seattle — apartments and houses for short stays, family trips and longer visits."
+  },
+  {
+    "slug": "escape-rooms",
+    "name": "Escape Rooms",
+    "description": "Find escape rooms in Seattle for team games, date nights, birthdays and corporate team building."
+  },
+  {
+    "slug": "kids-centers",
+    "name": "Kids' Centers",
+    "description": "Find kids’ centers in Seattle for after-school programs, clubs, camps and activities for children of all ages."
+  },
+  {
+    "slug": "electronics",
+    "name": "Electronics",
+    "description": "Find electronics stores in Seattle for phones, computers, TVs, audio, accessories and repairs."
+  },
+  {
+    "slug": "tax-services",
+    "name": "Tax Services",
+    "description": "Find tax services in Seattle for personal and business tax returns, tax planning and help with the IRS and Washington State."
+  },
+  {
+    "slug": "plumbing",
+    "name": "Plumbing",
+    "description": "Find plumbers in Seattle for leaks, clogs, water heaters, fixture installs and emergency plumbing repairs."
+  },
+  {
+    "slug": "nail-salons",
+    "name": "Nail Salons",
+    "description": "Find nail salons in Seattle for manicures, pedicures, gel and acrylic nails and nail art, with addresses and hours."
+  },
+  {
+    "slug": "homes-for-sale",
+    "name": "Homes for Sale",
+    "description": "Browse homes for sale in Seattle and the surrounding area — houses, condos and townhouses, with the agents and sellers behind them."
+  },
+  {
+    "slug": "live-music",
+    "name": "Live Music",
+    "description": "Find live music in Seattle — clubs, bars and venues with concerts and local bands most nights of the week."
+  },
+  {
+    "slug": "food-drink",
+    "name": "Food & Drink",
+    "description": "Shop food and drink in Seattle — specialty food shops, bakeries, wine and beer stores and local markets."
+  },
+  {
+    "slug": "photography",
+    "name": "Photography",
+    "description": "Find photographers in Seattle for weddings, portraits, family photos, events and business photography."
+  },
+  {
+    "slug": "pet-boarding",
+    "name": "Pet Boarding",
+    "description": "Find pet boarding and doggy daycare in Seattle for when you travel or work long days."
+  },
+  {
+    "slug": "educational-centers",
+    "name": "Educational Centers",
+    "description": "Find educational centers in Seattle for courses, test prep, after-school learning and adult education."
+  },
+  {
+    "slug": "travel-agencies",
+    "name": "Travel Agencies",
+    "description": "Find travel agencies in Seattle for flights, cruises, vacation packages and help planning trips abroad."
+  },
+  {
+    "slug": "nightclubs",
+    "name": "Nightclubs",
+    "description": "Find nightclubs in Seattle for dancing, DJs and late-night events, with addresses and opening hours."
+  },
+  {
+    "slug": "tutoring",
+    "name": "Tutoring",
+    "description": "Find tutors and tutoring centers in Seattle for math, reading, languages, test prep and homework help."
+  },
+  {
+    "slug": "furniture",
+    "name": "Furniture",
+    "description": "Find furniture stores in Seattle for living room, bedroom, dining and office furniture, new and second-hand."
+  },
+  {
+    "slug": "insurance",
+    "name": "Insurance",
+    "description": "Find insurance agents in Seattle for auto, home, renters, business, health and life insurance."
+  },
+  {
+    "slug": "electrical",
+    "name": "Electrical",
+    "description": "Find electricians in Seattle for wiring, panel upgrades, lighting, EV chargers and electrical repairs."
+  },
+  {
+    "slug": "spas",
+    "name": "Spas",
+    "description": "Find spas in Seattle for massage, facials, body treatments and day spa packages, with addresses, hours and contacts."
+  },
+  {
+    "slug": "beauty-health",
+    "name": "Beauty & Health",
+    "description": "Find beauty and health businesses in Seattle — salons, barbershops, spas, dentists, clinics, opticians and gyms, with addresses and hours."
+  },
+  {
+    "slug": "bars",
+    "name": "Bars",
+    "description": "Find bars in Seattle — pubs, taprooms, cocktail bars and wine bars, with addresses, hours and directions."
+  },
+  {
+    "slug": "rentals",
+    "name": "Rentals",
+    "description": "Find rentals in Seattle — apartments, houses and rooms for rent, with landlords and rental companies listed in one place."
+  },
+  {
+    "slug": "museum",
+    "name": "Museum",
+    "description": "Find museums in Seattle for art, history, science and culture, from major museums to small galleries."
+  },
+  {
+    "slug": "home-garden",
+    "name": "Home & Garden",
+    "description": "Shop home and garden in Seattle — decor, plants, garden supplies and everything for the house and yard."
+  },
+  {
+    "slug": "printing",
+    "name": "Printing",
+    "description": "Find printing services in Seattle for business cards, flyers, banners, signs and large-format printing."
+  },
+  {
+    "slug": "vocational-training",
+    "name": "Vocational Training",
+    "description": "Find vocational training in Seattle for trades, certifications and career courses that lead to a job."
+  },
+  {
+    "slug": "karaoke",
+    "name": "Karaoke",
+    "description": "Find karaoke in Seattle — karaoke bars and private rooms for parties, birthdays and nights out with friends."
+  },
+  {
+    "slug": "kids-activities",
+    "name": "Kids' Activities",
+    "description": "Find kids’ activities in Seattle — sports, art, music, dance, swimming and classes for children."
+  },
+  {
+    "slug": "jewelry",
+    "name": "Jewelry",
+    "description": "Find jewelry stores in Seattle for rings, necklaces, watches, custom pieces and jewelry repair."
+  },
+  {
+    "slug": "financial-services",
+    "name": "Financial Services",
+    "description": "Find financial services in Seattle — financial advisors, planners, credit and lending help for people and businesses."
+  },
+  {
+    "slug": "hvac",
+    "name": "HVAC",
+    "description": "Find HVAC services in Seattle for heating, air conditioning, heat pumps, furnace repair and ventilation."
+  },
+  {
+    "slug": "dental-clinics",
+    "name": "Dental Clinics",
+    "description": "Find dentists and dental clinics in Seattle for checkups, cleanings, fillings, orthodontics and emergency dental care."
+  },
+  {
+    "slug": "property-management",
+    "name": "Property Management",
+    "description": "Find property management companies in Seattle that handle tenants, rent collection, maintenance and leasing for owners."
+  },
+  {
+    "slug": "nightlife",
+    "name": "Nightlife",
+    "description": "Find nightlife in Seattle — bars, clubs and late-night spots for an evening out."
+  },
+  {
+    "slug": "delivery-courier-services",
+    "name": "Delivery & Courier Services",
+    "description": "Find delivery and courier services in Seattle for same-day delivery, packages and business documents."
+  },
+  {
+    "slug": "concert-venues",
+    "name": "Concert Venues",
+    "description": "Find concert venues in Seattle, from small clubs to large halls, for live music of every genre."
+  },
+  {
+    "slug": "childrens-stores",
+    "name": "Children's Stores",
+    "description": "Find children’s stores in Seattle for kids’ clothing, toys, books, baby gear and school supplies."
+  },
+  {
+    "slug": "gifts",
+    "name": "Gifts",
+    "description": "Find gift shops in Seattle for local souvenirs, flowers, cards and presents for every occasion."
+  },
+  {
+    "slug": "consulting",
+    "name": "Consulting",
+    "description": "Find consultants in Seattle for business strategy, operations, management and help growing a company."
+  },
+  {
+    "slug": "roofing",
+    "name": "Roofing",
+    "description": "Find roofers in Seattle for roof repair, replacement, gutters and leak fixes built to handle the rainy season."
+  },
+  {
+    "slug": "medical-clinics",
+    "name": "Medical Clinics",
+    "description": "Find medical clinics in Seattle — primary care, urgent care, specialists and walk-in clinics, with addresses and hours."
+  },
+  {
+    "slug": "mortgage-loans",
+    "name": "Mortgage & Loans",
+    "description": "Find mortgage lenders and loan brokers in Seattle for home purchases, refinancing and pre-approval before you start looking."
+  },
+  {
+    "slug": "theater",
+    "name": "Theater",
+    "description": "Find theaters in Seattle for plays, musicals, dance and performances on stage."
+  },
+  {
+    "slug": "driving-schools",
+    "name": "Driving Schools",
+    "description": "Find driving schools in Seattle for driving lessons, teen driver education and preparing for the Washington driving test."
+  },
+  {
+    "slug": "golf",
+    "name": "Golf",
+    "description": "Find golf in Seattle — golf courses, driving ranges, indoor simulators and lessons."
+  },
+  {
+    "slug": "family-services",
+    "name": "Family Services",
+    "description": "Find family services in Seattle — counseling, parenting support, family law help and community programs."
+  },
+  {
+    "slug": "home-goods",
+    "name": "Home Goods",
+    "description": "Find home goods stores in Seattle for kitchenware, decor, hardware, bedding and everything for the house."
+  },
+  {
+    "slug": "marketing-advertising",
+    "name": "Marketing & Advertising",
+    "description": "Find marketing and advertising agencies in Seattle for websites, social media, SEO, branding and ad campaigns."
+  },
+  {
+    "slug": "windows-doors",
+    "name": "Windows & Doors",
+    "description": "Find window and door companies in Seattle for replacement windows, entry and patio doors, installation and repair."
+  },
+  {
+    "slug": "opticians",
+    "name": "Opticians",
+    "description": "Find opticians and eye care in Seattle for eye exams, glasses, contact lenses and frame repairs."
+  },
+  {
+    "slug": "food-delivery",
+    "name": "Food Delivery",
+    "description": "Find food delivery in Seattle — restaurants and services that bring meals, groceries and catering to your door."
+  },
+  {
+    "slug": "home-builders-developers",
+    "name": "Home Builders & Developers",
+    "description": "Find home builders and developers in Seattle for new construction, custom homes, townhouses and redevelopment projects."
+  },
+  {
+    "slug": "body-shops",
+    "name": "Body Shops",
+    "description": "Find auto body shops in Seattle for collision repair, dent and scratch removal, painting and insurance claim work."
+  },
+  {
+    "slug": "entertainment-centers",
+    "name": "Entertainment Centers",
+    "description": "Find entertainment centers in Seattle with arcades, go-karts, laser tag, games and space for group events."
+  },
+  {
+    "slug": "kids-family-entertainment-centers",
+    "name": "Entertainment Centers",
+    "description": "Find family entertainment centers in Seattle with play areas, arcades and party spaces for kids’ birthdays."
+  },
+  {
+    "slug": "kids-family",
+    "name": "Kids & Family",
+    "description": "Find kids and family services in Seattle — daycares, preschools, tutoring, activities, children’s stores and family entertainment."
+  },
+  {
+    "slug": "it-services",
+    "name": "IT Services",
+    "description": "Find IT services in Seattle for computer repair, network setup, cybersecurity, web development and tech support."
+  },
+  {
+    "slug": "tile",
+    "name": "Tile",
+    "description": "Find tile contractors in Seattle for bathrooms, kitchens, backsplashes, showers and floors."
+  },
+  {
+    "slug": "fitness-gyms",
+    "name": "Fitness & Gyms",
+    "description": "Find gyms and fitness centers in Seattle — strength training, group classes, yoga, personal trainers and memberships."
+  },
+  {
+    "slug": "entertainment-leisure",
+    "name": "Entertainment & Leisure",
+    "description": "Find entertainment in Seattle — cinemas, bowling, escape rooms, karaoke, nightclubs, concert venues, golf and entertainment centers."
+  },
+  {
+    "slug": "specialty-stores",
+    "name": "Specialty Stores",
+    "description": "Find specialty stores in Seattle — shops that focus on one thing and know it well, from hobbies to imported goods."
+  },
+  {
+    "slug": "flooring",
+    "name": "Flooring",
+    "description": "Find flooring companies in Seattle for hardwood, laminate, vinyl, carpet and tile, from installation to refinishing."
+  },
+  {
+    "slug": "beauty-cosmetics",
+    "name": "Beauty & Cosmetics",
+    "description": "Find beauty and cosmetics stores in Seattle for skincare, makeup, fragrance and hair care products."
+  },
+  {
+    "slug": "drywall",
+    "name": "Drywall",
+    "description": "Find drywall contractors in Seattle for installation, patching, texture and repair after leaks or remodels."
+  },
+  {
+    "slug": "jobs-education",
+    "name": "Jobs & Education",
+    "description": "Find jobs and education services in Seattle — staffing agencies, language and driving schools, tutoring centers and vocational training."
+  },
+  {
+    "slug": "sporting-goods",
+    "name": "Sporting Goods",
+    "description": "Find sporting goods stores in Seattle for outdoor gear, hiking, cycling, skiing, fitness and team sports equipment."
+  },
+  {
+    "slug": "landscaping",
+    "name": "Landscaping",
+    "description": "Find landscapers in Seattle for garden design, lawn care, planting, hardscaping and yard cleanup."
+  },
+  {
+    "slug": "local-services",
+    "name": "Local Services",
+    "description": "Find local services in Seattle — movers, dry cleaners, appliance repair, photographers, printing and delivery and courier services."
+  },
+  {
+    "slug": "furniture-interior",
+    "name": "Furniture & Interior",
+    "description": "Find furniture and interior design businesses in Seattle for custom furniture, decor and help planning your space."
+  }
+]

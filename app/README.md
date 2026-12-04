@@ -219,6 +219,10 @@ ported here unchanged (`src/app/(frontend)/styles/`).
     paragraphs, no prices and no company names (owner, 04.12.2026); each entry's `replaces` holds
     the 01.12 intro, and the script swaps a category still holding exactly that text and keeps any
     other wording.
+    **The other 100 (04.12.2026, owner: "the description isn't everywhere").** One sentence each for
+    every category that had no description (all sections, Shopping and Leisure included), in
+    `src/scripts/data/seo-category-intros.json`; same script with
+    `SEO_TEXTS_FILE=src/scripts/data/seo-category-intros.json` — it fills empty descriptions only.
   Second batch (same day): an optional **SEO title** per section (`metaTitle` → the page title,
   `{ absolute }`, without the "| AllSeattle" template — the client's titles carry their own) and an
   **Advertising** tab (block at the bottom of /advertise). Filled for Advertising, Shopping,
