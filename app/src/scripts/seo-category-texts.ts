@@ -6,6 +6,8 @@
  * SEO_TEXTS_YES=1 it saves. Only `description` is touched, and a category that already has a
  * different text is left alone (the team's own wording wins) unless SEO_TEXTS_OVERWRITE=1.
  * Safe to run again.
+ * SEO_TEXTS_FILE picks another data file: src/scripts/data/seo-category-intros.json (04.12.2026) holds
+ * a one-sentence intro for each of the 100 categories that had none — it fills empty ones only.
  *
  * Run (no package.json script, on purpose — one-off):
  *   npx cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seo-category-texts.ts
@@ -22,12 +24,12 @@ import { revalidateSite } from './revalidate-site'
 
 const log = (m: string) => console.log(`[seo-category-texts] ${m}`)
 
-type Entry = { slug: string; name: string; count: number; description: string }
+type Entry = { slug: string; name: string; count?: number; description: string }
 
 async function run() {
   const apply = process.env.SEO_TEXTS_YES === '1'
   const overwrite = process.env.SEO_TEXTS_OVERWRITE === '1'
-  const entries: Entry[] = JSON.parse(readFileSync(path.resolve('src/scripts/data/seo-category-texts.json'), 'utf8'))
+  const entries: Entry[] = JSON.parse(readFileSync(path.resolve(process.env.SEO_TEXTS_FILE || 'src/scripts/data/seo-category-texts.json'), 'utf8'))
   const payload = await getPayload({ config })
   const cats = (await payload.find({ collection: 'business-categories', limit: 1000, depth: 0, pagination: false })).docs
 
