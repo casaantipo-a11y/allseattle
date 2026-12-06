@@ -1,4 +1,4 @@
-import { placementFor } from '../lib/ad-placements'
+import { slotName } from '../lib/ad-placements'
 import path from 'node:path'
 
 import type { Payload } from 'payload'
@@ -266,18 +266,16 @@ export async function seedPhase4(payload: Payload, prototypeDir: string, log: (m
     if (found) {
       slotIds.set(s.code, found.id)
       // The client's position in the slot's name, so the admin's "Where it shows"
-      // picker reads "Home — sidebar 1 (300x250) · Block A1" (12.10.2026).
-      const pos = placementFor(s.code)?.position
-      const name = pos ? `${s.name} · Block ${pos}` : s.name
+      // picker reads "HOME — A1 · sidebar 1 (300x250)" (12.10.2026, page first since 06.12.2026).
+      const name = slotName(s.code, s.name, s.desktopSize)
       if (found.name !== name) {
         await payload.update({ collection: 'ad-slots', id: found.id, data: { name }, context: ctx() })
       }
       continue
     }
-    const pos = placementFor(s.code)?.position
     const doc = await payload.create({
       collection: 'ad-slots',
-      data: { ...s, name: pos ? `${s.name} · Block ${pos}` : s.name, sortOrder: i, isActive: true },
+      data: { ...s, name: slotName(s.code, s.name, s.desktopSize), sortOrder: i, isActive: true },
       context: ctx(),
     })
     slotIds.set(s.code, doc.id)

@@ -121,3 +121,27 @@ export const ARTICLE_PRICES = [
   { label: 'A series of 5 articles', placement: 850, writing: 69 },
   { label: 'A series of 20 articles', placement: 2990, writing: 50 },
 ]
+
+// The slot's name in the admin (the banner form's "Where it shows" picker, the team's emails):
+// page in capitals, then the client's position, then what and how big — "HOME — A1 · sidebar 1
+// (300x250)", "CARS — C2 · sidebar 2 (300x600)" (client, 06.12.2026: he looked for a place by its
+// letter on the price sheet). A slot that is not on the price sheet gets no letter. The auto
+// services page is "SERVICES", as in the menu.
+const SLOT_PAGES: [prefix: string, page: string][] = [
+  ['CARS_SERVICES', 'SERVICES'],
+  ['CARS_SIDEBAR_3', 'SERVICES'],
+  ['CARS_SIDEBAR_4', 'SERVICES'],
+  ['BUSINESS', 'BUSINESS PAGE'],
+  ['MAP', 'CITY MAP'],
+]
+
+/** `base` is the plain name ("Cars — auto services, sidebar 1 (300x250)"); an old " · Block X" is dropped. */
+export function slotName(code: string, base: string | null | undefined, size: string): string {
+  const page = SLOT_PAGES.find(([p]) => code.startsWith(p))?.[1] ?? code.split('_')[0]
+  const what = (base ?? code)
+    .replace(/\s*·\s*Block \w+$/, '')
+    .replace(/^[^—]*—\s*/, '')
+    .replace(/^auto services,\s*/, '')
+  const pos = placementFor(code)?.position
+  return `${page} — ${pos ? `${pos} · ` : ''}${what.includes('(') ? what : `${what} (${size})`}`
+}
