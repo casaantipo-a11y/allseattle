@@ -285,8 +285,10 @@ sheets, 100% of views); the empty-slot placeholder (BannerSlot `offer`: "Block B
 Your Ad Here / Available · $149/month") and /advertise → "Banner placement & prices" read it.
 Prices are code, not CMS (the user's choice): change the file and deploy. AdSlots rows stay — a
 banner is attached to a code in the admin; the seed adds the new codes (HOME_SIDEBAR_4,
-HOME_RIGHT_1, *_INFEED_1 for News, Cars, Directory and every "other" page) and puts "· Block A1"
-into each slot's name for the admin's picker. Demo banners stay in every slot (user's choice),
+HOME_RIGHT_1, *_INFEED_1 for News, Cars, Directory and every "other" page) and names each slot
+for the admin's picker as page + position: "HOME — A1 · sidebar 1 (300x250)" (`slotName` in
+ad-placements.ts; since 06.12.2026, was "Home — sidebar 1 (300x250) · Block A1" —
+`src/scripts/rename-ad-slots.ts` renames an existing database). Demo banners stay in every slot (user's choice),
 so the placeholder only shows where no banner runs. Slots that are not on the sheets stay and
 show no price. Stage 3 (14.10.2026): the status column counts a place bought online but still
 without its picture as Booked too; a row covering several pages (Other sections) is Available
