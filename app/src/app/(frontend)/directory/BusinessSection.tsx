@@ -148,6 +148,11 @@ export async function BusinessSection({
     { code: `${meta.codePrefix}_SIDEBAR_2`, size: '300x600' as const, after: adB },
   ]
 
+  const [intro, ...more] = (active?.description ?? '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+
   return (
     <main id="content" data-page="directory">
       {/* 16px from the last block (pagination, or Shopping / Leisure's B2 banner) to the
@@ -208,7 +213,9 @@ export async function BusinessSection({
                 <DropPanel className="below-1024" label="Category" current={active?.name ?? 'All'}>
                   <CategoryTree bare tree={buildTree(categories, counts)} base={meta.base} activeSlug={active?.slug ?? undefined} total={inSection.length} />
                 </DropPanel>
-                {active?.description ? <p className="muted">{active.description}</p> : null}
+                {/* Only the first paragraph above the list; the rest of the category's text
+                    goes under the page (category texts, 04.12.2026). */}
+                {intro ? <p className="muted">{intro}</p> : null}
 
                 {rows.length ? (
                   <div className="biz-list">
@@ -279,6 +286,29 @@ export async function BusinessSection({
       </section>
       {/* The client's SEO text on the section's first page only. */}
       {!active && page === 1 && !needle ? <SeoText section={section} /> : null}
+      {/* A category's longer text (paragraphs after the first, split on blank lines) at the
+          bottom, in the same quiet block as the section's SEO text — so the businesses stay
+          at the top of the page (category texts, 04.12.2026). First page only. */}
+      {/* A paragraph written as "## Heading" is a heading (the block's own, phrased the way people
+          search; 04.12.2026) — the first one replaces the default "About …". The owners' line under
+          the text is code, so its link is real. */}
+      {active && more.length > 0 && page === 1 && !needle ? (
+        <div className="container seo-text-wrap">
+          <section className="seo-text">
+            {more[0].startsWith('## ') ? null : <h2>About {categoryHeading(active.slug, active.name)}</h2>}
+            {more.map((p, i) =>
+              p.startsWith('## ') ? <h2 key={i}>{p.slice(3).trim()}</h2> : <p key={i}>{p}</p>,
+            )}
+            <p>
+              Is your business missing from this list?{' '}
+              <Link href="/add-business" className="underline">
+                Add it to AllSeattle
+              </Link>
+              .
+            </p>
+          </section>
+        </div>
+      ) : null}
     </main>
   )
 }

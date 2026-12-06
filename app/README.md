@@ -212,6 +212,15 @@ ported here unchanged (`src/app/(frontend)/styles/`).
     `src/scripts/seo-category-texts.ts` (looks only; `SEO_TEXTS_YES=1` saves; keeps a text the team
     wrote unless `SEO_TEXTS_OVERWRITE=1`; one-off, not in `package.json` or `scripts/prod.mjs`).
     Later texts: write them in the admin (Business categories → Description).
+    **Longer texts (04.12.2026).** A description may have paragraphs separated by a blank line: the
+    first is the intro above the list (and the Google description), the rest are shown under the
+    page in the quiet `.seo-text` block with "About <h1 phrase>" (`BusinessSection.tsx`; first page
+    and no search only), so the businesses stay at the top. The 32 texts in the JSON now have 2–4
+    paragraphs, no prices and no company names (owner, 04.12.2026); each entry's `replaces` holds
+    the 01.12 intro, and the script swaps a category still holding exactly that text and keeps any
+    other wording. A paragraph starting with `## ` is shown as a heading (each of the 32 has one,
+    e.g. "How to choose a cleaning service in Seattle"; none means "About …"), and the block ends
+    with a line inviting owners to /add-business.
     **The other 100 (04.12.2026, owner: "the description isn't everywhere").** One sentence each for
     every category that had no description (all sections, Shopping and Leisure included), in
     `src/scripts/data/seo-category-intros.json`; same script with

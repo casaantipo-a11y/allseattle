@@ -3,192 +3,224 @@
     "slug": "restaurants-food",
     "name": "Restaurants & Food",
     "count": 69,
-    "description": "Browse Restaurants & Food listings in Seattle, from cafes and bakeries to catering and grocery stores. Each listing shows the company's address and phone number, and you can open it for opening hours, photos and its place on the map."
+    "description": "Find restaurants, cafes, bakeries, caterers and grocery stores across Seattle, with addresses, phone numbers and opening hours in one place.\n\n## Where to eat in Seattle\n\nSeattle eats well for a city its size. Pike Place Market and the waterfront are known for seafood, the Chinatown-International District for dim sum, pho and noodle houses, Capitol Hill and Ballard for new restaurants and late-night spots, and almost every neighborhood has its own coffee shop and bakery. The food scene changes quickly, so a local directory is often the fastest way to see what is open near you.\n\nThis section brings it all together: sit-down restaurants and pizza places, coffee shops and bakeries, fast food for a quick lunch, catering for events and grocery stores for everyday shopping. Pick a category to narrow the list, or search by name.\n\nBefore you go, open the listing to check the hours — many Seattle restaurants close one or two days a week and change their hours with the season. If you are planning a group dinner or an event, call ahead: smaller places fill up quickly on weekends. The list covers Seattle and nearby cities such as Kirkland, Lynnwood and SeaTac.",
+    "replaces": "Browse Restaurants & Food listings in Seattle, from cafes and bakeries to catering and grocery stores. Each listing shows the company's address and phone number, and you can open it for opening hours, photos and its place on the map."
   },
   {
     "slug": "automotive",
     "name": "Automotive",
     "count": 65,
-    "description": "Browse Automotive Services in Seattle, including car dealers, repair shops, car wash, towing and more. Every listing shows the company's address and phone number, and you can open it for opening hours, photos and its place on the map."
+    "description": "Everything for your car in Seattle — car dealers, auto repair and mechanics, tires, auto glass, detailing, car washes, towing and rentals.\n\n## Taking care of a car in Seattle\n\nDriving in Seattle comes with its own wear and tear: long wet seasons, steep hills, stop-and-go traffic on I-5 and I-405, and winter trips over the mountain passes. That makes regular maintenance, good tires and a clear windshield more than a nice-to-have.\n\nHere you can compare local auto businesses side by side. Car dealers and rental companies help you get a car; repair shops, tire shops and glass specialists keep it on the road; detailers and car washes keep it clean through the rain. If you break down, the towing category lists companies that can get you off the road.\n\nWhen you choose a shop, look at what it specializes in, ask for a written estimate before work starts and check whether it works with your make. The list covers Seattle and the north end — Lynnwood, Bothell and Everett.",
+    "replaces": "Browse Automotive Services in Seattle, including car dealers, repair shops, car wash, towing and more. Every listing shows the company's address and phone number, and you can open it for opening hours, photos and its place on the map."
   },
   {
     "slug": "home-remodeling",
     "name": "Home & Remodeling",
     "count": 16,
-    "description": "Compare Home Remodeling Services in Seattle, from general contractors and painters to plumbing, roofing and flooring. Browse local companies with their addresses and phone numbers, then open a listing for opening hours, photos and a map location."
+    "description": "Find remodeling contractors and home improvement pros in Seattle for kitchens, bathrooms, basements, painting, flooring and repairs.\n\n## How to choose a contractor in Seattle\n\nMany Seattle homes are older craftsman houses and bungalows, and remodeling them often means dealing with old wiring, old plumbing and moisture from the long rainy season. A good contractor knows these houses and plans for surprises behind the walls.\n\nIn Washington, construction contractors must be registered with the Department of Labor & Industries (L&I). Before you hire anyone, look them up on the L&I website, make sure the registration is active and ask about insurance. Larger projects in Seattle usually need a permit from the Seattle Department of Construction and Inspections (SDCI); a reliable contractor will tell you whether yours does and handle the paperwork.\n\nAsk for a written estimate with the scope of work and a timeline, compare two or three offers, and agree on payments tied to finished stages rather than paying everything up front. The list covers Seattle and nearby cities such as Lynnwood, Bothell, Kirkland and Woodinville.",
+    "replaces": "Compare Home Remodeling Services in Seattle, from general contractors and painters to plumbing, roofing and flooring. Browse local companies with their addresses and phone numbers, then open a listing for opening hours, photos and a map location."
   },
   {
     "slug": "cleaning",
     "name": "Cleaning",
     "count": 14,
-    "description": "Find House Cleaning Services in Seattle from local companies, with addresses and phone numbers listed in one place. Open any listing to see opening hours, photos and where the company is on the map, then call to ask about the service you need."
+    "description": "Find house cleaning and office cleaning services in Seattle — regular cleaning, deep cleaning, move-in and move-out cleaning and more.\n\n## How to choose a cleaning service in Seattle\n\nCleaning companies offer different kinds of service, and it helps to know which one you need. Regular cleaning keeps a home in shape week to week. Deep cleaning goes further — inside appliances, along baseboards, cabinets and fixtures. Move-out cleaning gets an apartment ready for inspection so you can get your deposit back, and post-construction cleaning removes the dust and debris a remodel leaves behind.\n\nWhat you pay usually depends on the size of the home, how often you book, how long it has been since the last cleaning and any extras such as windows, the oven or the fridge. Ask whether the company brings its own supplies and equipment, and whether it can use eco-friendly products if that matters to you.\n\nBefore booking, check that the company is licensed and insured, ask whether the same cleaner or team will come each time, and agree in advance on what is included. Many companies in the list also serve nearby cities such as Lynnwood and Bothell.",
+    "replaces": "Find House Cleaning Services in Seattle from local companies, with addresses and phone numbers listed in one place. Open any listing to see opening hours, photos and where the company is on the map, then call to ask about the service you need."
   },
   {
     "slug": "car-dealers",
     "name": "Car Dealers",
     "count": 13,
-    "description": "See Car Dealerships in Seattle, with each local dealer's address and phone number listed on one page. Open a listing for opening hours, photos and a map location, and use the search box to find the dealer you want."
+    "description": "Find new and used car dealers in Seattle and nearby cities — cars, trucks and SUVs for sale, with contacts and directions for each dealer.\n\n## Buying a car from a Seattle dealer\n\nBuying from a dealer gives you more protection than a private sale: dealers handle the title and registration paperwork, many offer financing and trade-ins, and certified pre-owned cars often come with an extended warranty. Washington also has a lemon law for new vehicles with serious defects the manufacturer cannot fix.\n\nBefore you visit, decide on your budget and the kind of car you need, and look at the vehicle history report for any used car you are considering. Ask for the full out-the-door price, with sales tax and fees included, not only the sticker price. If you are trading in a car, find out what it is worth before you go so you can compare offers.\n\nA test drive on real Seattle roads — hills, a freeway on-ramp, rain if you can get it — tells you more than a lap around the lot. Many used car dealers line Aurora Avenue (Highway 99) from north Seattle through Shoreline to Lynnwood; others in the list are in Lake City, Bothell and Kirkland.",
+    "replaces": "See Car Dealerships in Seattle, with each local dealer's address and phone number listed on one page. Open a listing for opening hours, photos and a map location, and use the search box to find the dealer you want."
   },
   {
     "slug": "real-estate",
     "name": "Real Estate",
     "count": 11,
-    "description": "Browse Real Estate Services in Seattle, including agents, agencies, rentals, property management and home builders. Each listing gives the company's address and phone number, and you can open it to see opening hours, photos and where the office is on the map."
+    "description": "Find real estate agents, agencies, property managers, mortgage lenders and home builders in Seattle in one directory.\n\n## Buying, selling or renting a home in Seattle\n\nSeattle neighborhoods differ a lot — from condos downtown and in South Lake Union to family homes in Ballard, West Seattle and the north end, and townhouses all over the city. Working with local professionals who know these areas makes it easier to buy, sell or rent without costly surprises.\n\nAgents and agencies help you buy or sell a home, price it right and negotiate the deal. Property managers look after rentals for owners. Mortgage lenders and brokers help you understand what you can afford before you start looking, and home builders work on new construction and redevelopment.\n\nWhen you talk to an agent, ask how long they have worked in your neighborhood, how many deals they closed recently and how they will keep you informed. The list includes professionals in Seattle, Bellevue, Bothell, Everett and Tacoma.",
+    "replaces": "Browse Real Estate Services in Seattle, including agents, agencies, rentals, property management and home builders. Each listing gives the company's address and phone number, and you can open it to see opening hours, photos and where the office is on the map."
   },
   {
     "slug": "business-services",
     "name": "Business Services",
     "count": 11,
-    "description": "Find Business Services in Seattle, from attorneys and accountants to insurance, consulting and IT companies. Local companies are listed with their addresses and phone numbers, and each listing opens to opening hours, photos and a map."
+    "description": "Find business services in Seattle — accountants, lawyers, marketing, printing, IT and consulting for small and growing companies.\n\n## Finding help for your business in Seattle\n\nRunning a business in Seattle means dealing with city, state and federal rules at once: a Seattle business license, Washington State registration and taxes, payroll and bookkeeping. Most small business owners do not handle all of this alone — they rely on local professionals who know how things work here.\n\nThis section lists companies that help other businesses: accounting and bookkeeping, legal services, marketing and advertising, printing and signs, IT support, consulting and more. A good partner saves you time and helps you avoid fines and costly mistakes.\n\nWhen you choose a provider, ask about their experience with businesses of your size and industry, how they bill, and who will actually do the work. Providers in the list are in Seattle and nearby cities such as Bellevue, Edmonds, Everett and Tacoma.",
+    "replaces": "Find Business Services in Seattle, from attorneys and accountants to insurance, consulting and IT companies. Local companies are listed with their addresses and phone numbers, and each listing opens to opening hours, photos and a map."
   },
   {
     "slug": "shopping-retail",
     "name": "Shopping & Retail",
     "count": 11,
-    "description": "Browse Shopping & Retail Stores in Seattle, including clothing, shoes, electronics, furniture, jewelry and gifts. Every store is listed with its address and phone number, and its page shows opening hours, photos and where to find it on the map."
+    "description": "Find shops and stores in Seattle — downtown stores, local boutiques, specialty and gift shops and everyday shopping, with addresses and hours.\n\n## Shopping local in Seattle\n\nSeattle has a strong tradition of independent stores. Pike Place Market, Capitol Hill, Fremont, Ballard and the University District are full of local shops, and many neighborhoods have a main street of small businesses where you find things you will not see at the mall.\n\nShopping locally keeps money in the community and often gets you better advice — owners know their products and can order what you need. This section lists retail stores of all kinds; open a listing to see where it is, when it is open and how to reach it.\n\nHours vary a lot between small shops, especially on Sundays and holidays, so check the listing or call before you go. Downtown, the stores cluster around Pike Place Market and Pine Street; for a bigger shopping trip the list also covers Southcenter in Tukwila and Alderwood in Lynnwood.",
+    "replaces": "Browse Shopping & Retail Stores in Seattle, including clothing, shoes, electronics, furniture, jewelry and gifts. Every store is listed with its address and phone number, and its page shows opening hours, photos and where to find it on the map."
   },
   {
     "slug": "pizzeria",
     "name": "Pizzeria",
     "count": 10,
-    "description": "Browse Pizza Places in Seattle and see each local pizzeria's address and phone number in one list. Open a listing to check opening hours, see photos and find the place on the map before you go."
+    "description": "Find pizza places in Seattle — dine-in pizzerias, takeout and delivery, from Neapolitan and thin crust to New York–style slices and deep dish.\n\n## Finding good pizza in Seattle\n\nSeattle has more pizza variety than people expect: wood-fired Neapolitan pies, big New York–style slices, Detroit-style square pizza, deep dish and plenty of creative local toppings. Many places also offer vegetarian, vegan and gluten-free options.\n\nIf you are ordering for a group, ask about large pies and party orders and how far ahead you need to call. For delivery, check whether the pizzeria delivers to your neighborhood itself or only through delivery apps — ordering directly is often faster and supports the business more.",
+    "replaces": "Browse Pizza Places in Seattle and see each local pizzeria's address and phone number in one list. Open a listing to check opening hours, see photos and find the place on the map before you go."
   },
   {
     "slug": "attorneys",
     "name": "Attorneys",
     "count": 10,
-    "description": "Find Attorneys in Seattle and compare local law offices by address and phone number in one list. Open a listing for opening hours, photos and a map location, and use the search box to narrow the list by name or address."
+    "description": "Find attorneys and law firms in Seattle — family law, immigration, personal injury, criminal defense, business and real estate law.\n\n## How to choose a lawyer in Seattle\n\nChoosing a lawyer starts with the type of case. An attorney who handles divorces is not the right person for a car accident claim or a work visa, so look for someone who practices in the area you need and has handled cases like yours.\n\nEvery lawyer practicing in Washington must be licensed by the Washington State Bar Association (WSBA), and you can check any attorney’s license and disciplinary history on the WSBA website. Many firms offer a first consultation where you can explain your situation and ask how they would approach it.\n\nAsk how the attorney charges — by the hour, a flat fee or a share of the settlement — and what costs may come on top, and get the agreement in writing.",
+    "replaces": "Find Attorneys in Seattle and compare local law offices by address and phone number in one list. Open a listing for opening hours, photos and a map location, and use the search box to narrow the list by name or address."
   },
   {
     "slug": "auto-repair-service",
     "name": "Auto Repair & Service",
     "count": 10,
-    "description": "Browse Auto Repair Shops in Seattle with each garage's address and phone number listed in one place. Open a listing to see opening hours, photos and where the shop is on the map, then call to ask about the repair you need."
+    "description": "Find auto repair shops and car mechanics in Seattle for diagnostics, brakes, engine and transmission work, oil changes and maintenance.\n\n## How to find a good auto mechanic in Seattle\n\nA good mechanic is worth keeping. Independent shops often give you more personal attention than a dealer’s service department, while dealers have factory tools and training for their brand. Many independent shops specialize — in Japanese or European cars, trucks, hybrids or EVs — so it pays to find one that knows your make.\n\nSeattle’s wet climate is hard on brakes, wipers, tires and electrical connections, and the hills and traffic add wear to brakes and transmissions. Maintenance on schedule usually costs far less than fixing a problem after it has grown.\n\nBefore any work starts, ask for a written estimate and ask the shop to call you before doing anything extra. Ask about the warranty on parts and labor. Most auto repair shops in the list are in north Seattle — around Lake City, Aurora Avenue, Wallingford and Ballard — with more in Lynnwood and Everett.",
+    "replaces": "Browse Auto Repair Shops in Seattle with each garage's address and phone number listed in one place. Open a listing to see opening hours, photos and where the shop is on the map, then call to ask about the repair you need."
   },
   {
     "slug": "coffee-shops",
     "name": "Coffee Shops",
     "count": 10,
-    "description": "Browse Coffee Shops in Seattle and see each place's address and phone number in one list. Open a listing for opening hours, photos and a map location to plan your next visit, or search the list by name or street."
+    "description": "Find coffee shops in Seattle — local roasters, espresso bars and neighborhood cafes, with addresses, hours and directions.\n\n## Seattle coffee beyond the big chains\n\nCoffee is part of Seattle’s identity. Beyond the big chains, the city is full of independent roasters and small cafes, each with its own style — light-roast pour-overs, classic espresso, cold brew and a quiet table to work or meet a friend.\n\nMany coffee shops open early for commuters, and some double as bakeries or serve breakfast and lunch. If you plan to work from a cafe, check whether it has Wi-Fi and outlets — some cafes limit laptops at busy hours.",
+    "replaces": "Browse Coffee Shops in Seattle and see each place's address and phone number in one list. Open a listing for opening hours, photos and a map location to plan your next visit, or search the list by name or street."
   },
   {
     "slug": "bakeries",
     "name": "Bakeries",
     "count": 10,
-    "description": "Find Bakeries in Seattle, with local shops listed by address and phone number on one page. Open a listing to check opening hours, see photos and locate the bakery on the map before you visit."
+    "description": "Find bakeries in Seattle for fresh bread, pastries, cakes and desserts — and custom cakes for birthdays, weddings and events.\n\n## Bakeries and custom cakes in Seattle\n\nSeattle bakeries range from French-style patisseries and artisan bread bakers to Asian bakeries, Scandinavian pastry shops in Ballard and small neighborhood spots that sell out by noon. Many also bake gluten-free or vegan options.\n\nIf you need a custom cake, order early. Popular bakeries are booked weeks ahead for weddings and holidays, and it helps to know the number of guests, the flavors you want and any allergies before you call. Ask about delivery and how far in advance the design has to be confirmed.",
+    "replaces": "Find Bakeries in Seattle, with local shops listed by address and phone number on one page. Open a listing to check opening hours, see photos and locate the bakery on the map before you visit."
   },
   {
     "slug": "fast-food",
     "name": "Fast Food",
     "count": 10,
-    "description": "Browse Fast Food Restaurants in Seattle with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to find a place by name or street."
+    "description": "Find fast food and quick-service restaurants in Seattle — burgers, sandwiches, teriyaki, tacos and other fast, affordable meals.\n\n## Quick meals in Seattle\n\nWhen you only have a short lunch break, quick-service spots are the easy answer. Seattle has its own local favorites alongside national chains — teriyaki shops are a Seattle tradition — and counters and food trucks serve everything from burgers to banh mi.\n\nMany places offer online ordering, takeout and drive-through, and some stay open late.",
+    "replaces": "Browse Fast Food Restaurants in Seattle with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to find a place by name or street."
   },
   {
     "slug": "auto-detailing",
     "name": "Auto Detailing",
     "count": 10,
-    "description": "Find Auto Detailing in Seattle from local companies, with addresses and phone numbers listed together. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about the service you want."
+    "description": "Find auto detailing in Seattle — interior and exterior detailing, paint correction, ceramic coating and mobile detailing at your door.\n\n## What car detailing includes\n\nDetailing goes much further than a car wash. A full detail cleans the interior from top to bottom — seats, carpets, vents and trim — and restores the outside with a deep wash, clay treatment, polish and protection. It is worth doing before you sell a car, after a long winter or when you have just bought a used one.\n\nSeattle’s rain, road grime and winter road treatments are tough on paint, so protection matters here. Wax lasts weeks to a few months, sealants longer, and ceramic coatings longer still while making the car much easier to keep clean. Ask the detailer what product they use and how long it should last.\n\nMany detailers in the area are mobile and come to your home or office — in Seattle and in nearby cities such as Lynnwood, Edmonds and Everett.",
+    "replaces": "Find Auto Detailing in Seattle from local companies, with addresses and phone numbers listed together. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about the service you want."
   },
   {
     "slug": "grocery",
     "name": "Grocery",
     "count": 10,
-    "description": "Browse Grocery Shops in Seattle and see each store's address and phone number in one place. Open a listing for opening hours, photos and a map location, or search the list by name or street."
+    "description": "Find grocery stores in Seattle for your weekly shopping — supermarkets, international markets, organic stores and neighborhood shops.\n\n## Grocery shopping in Seattle\n\nA weekly grocery run in Seattle can look very different depending on where you shop. Big supermarkets carry everything in one trip, warehouse stores make sense for large families and stocking up, and smaller neighborhood stores save a drive when you only need a few things.\n\nSeattle’s international markets are worth a visit even when you are not looking for anything specific. Asian, Eastern European, Latin American and Middle Eastern stores carry ingredients, snacks and household goods a regular supermarket does not have, often with a wider choice of produce and spices.\n\nMany stores offer delivery or curbside pickup, weekly flyers and loyalty programs.",
+    "replaces": "Browse Grocery Shops in Seattle and see each store's address and phone number in one place. Open a listing for opening hours, photos and a map location, or search the list by name or street."
   },
   {
     "slug": "catering",
     "name": "Catering",
     "count": 10,
-    "description": "Compare Catering Services in Seattle, with local companies listed by address and phone number. Open a listing to see photos, opening hours and where the company is on the map, then contact it about your event."
+    "description": "Find catering services in Seattle for weddings, corporate events, parties and meetings — full-service catering, drop-off and buffets.\n\n## How to choose a caterer in Seattle\n\nCaterers usually work in one of two ways. Drop-off catering delivers the food ready to serve, which suits office lunches and casual parties. Full-service catering adds staff, setup, serving and cleanup, which is what most weddings and larger events need.\n\nThe cost depends on the number of guests, the menu, the style of service and whether staff, rentals and a bar are included. Ask for a detailed quote, ask about a tasting for a bigger event and check how they handle allergies and dietary needs. For popular dates — summer weekends and the holiday season — book well ahead.\n\nCaterers in the list are based in Seattle and nearby cities such as Kirkland, Lynnwood and Tukwila, and many of them travel to events across the area.",
+    "replaces": "Compare Catering Services in Seattle, with local companies listed by address and phone number. Open a listing to see photos, opening hours and where the company is on the map, then contact it about your event."
   },
   {
     "slug": "grocery-stores",
     "name": "Grocery Stores",
     "count": 10,
-    "description": "Find Grocery Stores in Seattle, with each local store's address and phone number on one page. Open a listing for opening hours, photos and a map location, or use the search box to look for a store by name or street."
+    "description": "Find grocery stores in Seattle — supermarkets, international and ethnic markets, organic stores and neighborhood groceries.\n\n## International markets and neighborhood groceries\n\nSeattle’s grocery options go well beyond the big chains. There are large Asian supermarkets, European and Eastern European delis, Latin American and Middle Eastern markets, co-ops and organic stores, and small neighborhood shops for when you need just a few things.\n\nInternational markets are often the best place to find ingredients from home and products a regular supermarket does not carry. Many stores also offer delivery or pickup.",
+    "replaces": "Find Grocery Stores in Seattle, with each local store's address and phone number on one page. Open a listing for opening hours, photos and a map location, or use the search box to look for a store by name or street."
   },
   {
     "slug": "coffee-shop",
     "name": "Coffee Shop",
     "count": 10,
-    "description": "Browse Places for Coffee in Seattle, with each venue's address and phone number listed in one place. Open a listing to check opening hours, see photos and find the spot on the map before you head out."
+    "description": "Find coffee shops in Seattle to sit down and stay a while — cozy cafes, espresso bars and places to meet friends, read or work.\n\n## Coffee shops to spend time in\n\nCoffee is part of everyday life in Seattle, and the city offers much more than a quick cup to go. Independent cafes roast their own beans, espresso and pour-over bars take brewing seriously, and many neighborhood spots work as a living room for the people who live nearby.\n\nIf you plan to stay, check what the place is like before you go: some cafes have plenty of seats, outlets and Wi-Fi for working, others are small and better for a short visit or a chat with a friend. Many host live music, art shows or open mic nights in the evening.\n\nWeekend mornings are the busiest time almost everywhere.",
+    "replaces": "Browse Places for Coffee in Seattle, with each venue's address and phone number listed in one place. Open a listing to check opening hours, see photos and find the spot on the map before you head out."
   },
   {
     "slug": "car-rentals",
     "name": "Car Rentals",
     "count": 9,
-    "description": "Compare Car Rental Companies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then call the company to ask about renting a car."
+    "description": "Find car rentals in Seattle for travelers — pick up a car at Sea-Tac Airport or in the city for trips to the mountains, the coast and beyond.\n\n## Renting a car for a trip from Seattle\n\nA rental car is the easiest way to see what lies outside the city. Mount Rainier, the Olympic Peninsula, the North Cascades and the ferries to the San Juan Islands are all within a few hours’ drive, and most of them are hard to reach without a car.\n\nWhen you book, check where you pick up and return the car, whether you can drop it off in another city and what the rental includes in mileage and insurance. If you plan to take a ferry, cross into Canada or drive the mountain passes in winter, ask about the company’s rules first — Washington can require traction tires or chains on the passes.\n\nBook early for summer and the holidays, when demand from visitors is highest. Rental offices in the list are in Seattle, near Sea-Tac Airport and in Everett.",
+    "replaces": "Compare Car Rental Companies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then call the company to ask about renting a car."
   },
   {
     "slug": "towing",
     "name": "Towing",
     "count": 9,
-    "description": "Find Towing Services in Seattle with each local company's address and phone number in one list. Open a listing for opening hours, photos and a map location, then call the company you choose to ask about its towing and other services."
+    "description": "Find towing services in Seattle — 24/7 emergency towing, roadside assistance, jump starts, lockouts and long-distance towing.\n\n## What to do when your car breaks down in Seattle\n\nA breakdown on I-5, I-90 or SR 99 is stressful, and the first priority is safety: get off the road if you can, turn on your hazard lights and stay away from traffic. Then call a tow company or your roadside assistance plan.\n\nWhen you call, give your exact location, the make and model of your car and where you want it taken. Ask how soon the truck will arrive and what the charge will be before it is sent. If your car has all-wheel drive or sits low to the ground, ask for a flatbed.\n\nIf your car was towed from a street or a private lot, contact the property owner or the police non-emergency line to find out which company has it. Save the number of a local tow company from this list in your phone before you need it.",
+    "replaces": "Find Towing Services in Seattle with each local company's address and phone number in one list. Open a listing for opening hours, photos and a map location, then call the company you choose to ask about its towing and other services."
   },
   {
     "slug": "travel-tourism",
     "name": "Travel & Tourism",
     "count": 9,
-    "description": "Browse Travel & Tourism Services in Seattle, including hotels, tours, vacation rentals, travel agencies and car rental companies. Each company is listed with its address and phone number, and its page adds opening hours, photos and a map."
+    "description": "Find travel agencies, tour operators and tourism services in Seattle — city tours, cruises, day trips and travel planning.\n\n## Travel and tours from Seattle\n\nSeattle is a starting point for a lot of travel. Alaska cruises leave from the waterfront in season, ferries cross Puget Sound to the islands and the Olympic Peninsula, and Mount Rainier, the Cascades and Leavenworth are within driving distance.\n\nIn the city, tours range from harbor cruises and walking food tours around Pike Place Market to underground tours in Pioneer Square. Travel agencies help with bigger trips — flights, cruises and packages abroad — and save time when plans get complicated.",
+    "replaces": "Browse Travel & Tourism Services in Seattle, including hotels, tours, vacation rentals, travel agencies and car rental companies. Each company is listed with its address and phone number, and its page adds opening hours, photos and a map."
   },
   {
     "slug": "car-rental",
     "name": "Car Rental",
     "count": 9,
-    "description": "Find Car Rental in Seattle, with local companies listed by address and phone number on one page. Open a listing to see opening hours, photos and where the office is on the map before you go."
+    "description": "Find car rental in Seattle and near Sea-Tac Airport — cars, SUVs, vans and trucks for daily, weekly and long-term rentals.\n\n## Airport or city: renting a car in Seattle\n\nRenting at the airport is convenient, but city locations can cost less because airport rentals often carry extra fees. If you are spending a few days in Seattle before a road trip, it can make sense to pick the car up only when you leave the city — parking downtown is limited and expensive.\n\nBefore you book, check the deposit, mileage limits, fuel policy and who is allowed to drive. Your own car insurance or credit card may already cover a rental, so ask before you pay for extra coverage at the counter. Take photos of the car before you drive away.\n\nYou will find rental offices in the list in Seattle, at SeaTac and in Everett.",
+    "replaces": "Find Car Rental in Seattle, with local companies listed by address and phone number on one page. Open a listing to see opening hours, photos and where the office is on the map before you go."
   },
   {
     "slug": "restaurants",
     "name": "Restaurants",
     "count": 8,
-    "description": "Browse Restaurants in Seattle and see each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a restaurant by name or street."
+    "description": "Find restaurants in Seattle — seafood, Asian, Italian, Mexican, American and more, from casual neighborhood places to dinner spots.\n\n## Seattle restaurants by cuisine and neighborhood\n\nSeattle restaurants reflect the city’s location and its people: fresh Pacific Northwest seafood, a strong Asian food scene, plenty of Mexican and Latin American kitchens, and chefs who build menus around local farms. Each neighborhood has its own character, so it is worth exploring beyond downtown.\n\nFor weekend dinners and larger groups, book a table or call ahead — many popular places are small. If you are planning a birthday or a company dinner, ask whether the restaurant has a private room or a set menu for groups.",
+    "replaces": "Browse Restaurants in Seattle and see each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a restaurant by name or street."
   },
   {
     "slug": "pet-training",
     "name": "Pet Training",
     "count": 8,
-    "description": "Find Pet Training in Seattle from local companies, with addresses and phone numbers listed in one place. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about its services."
+    "description": "Find dog trainers and pet training in Seattle — puppy classes, obedience training, behavior help and private lessons.\n\n## How to choose a dog trainer in Seattle\n\nTraining is easiest when it starts early. Puppy classes teach basic commands and help with socialization — meeting people, other dogs and city noise, which matters in a busy place like Seattle. Older dogs can learn too, and many trainers work on specific problems such as pulling on the leash, barking or reactivity.\n\nTrainers offer group classes, private lessons at home and board-and-train programs. Ask which methods they use — most modern trainers rely on positive reinforcement — and whether they will teach you to keep up the training yourself.\n\nTrainers in the list work in Seattle and in nearby cities such as Bothell, Mukilteo, Snohomish and Monroe.",
+    "replaces": "Find Pet Training in Seattle from local companies, with addresses and phone numbers listed in one place. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about its services."
   },
   {
     "slug": "pets-animals",
     "name": "Pets & Animals",
     "count": 8,
-    "description": "Browse Pet Services in Seattle, including veterinary clinics, grooming, pet stores, boarding and training. Each company is listed with its address and phone number, and you can open a listing to see opening hours, photos and where it is on the map."
+    "description": "Find pet services in Seattle — veterinarians, dog and cat grooming, trainers, pet stores, boarding, daycare and dog walkers.\n\n## Pet care in Seattle\n\nSeattle is known as a dog-friendly city, with off-leash areas in many parks and plenty of cafes and breweries that welcome pets. That also means many local businesses that take care of them.\n\nThis section brings together what a pet owner needs: vets for checkups and emergencies, groomers, trainers, pet supply stores, daycare, boarding for when you travel and dog walkers for busy workdays. When choosing, ask about experience, how they handle emergencies and what is included.\n\nBesides Seattle, the list includes businesses in Bothell, Mukilteo, Snohomish and Monroe.",
+    "replaces": "Browse Pet Services in Seattle, including veterinary clinics, grooming, pet stores, boarding and training. Each company is listed with its address and phone number, and you can open a listing to see opening hours, photos and where it is on the map."
   },
   {
     "slug": "restaurant",
     "name": "Restaurant",
     "count": 8,
-    "description": "Browse local restaurants in Seattle and decide where to eat, with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a place by name or street."
+    "description": "Find restaurants in Seattle for a night out — date-night spots, places with a view, group dinners and celebrations.\n\n## Restaurants for a night out in Seattle\n\nGoing out to eat is one of the easiest ways to enjoy Seattle. Waterfront and rooftop restaurants come with views of Elliott Bay and the Olympic Mountains, neighborhoods like Capitol Hill, Ballard and Fremont are full of small places worth discovering, and many restaurants add happy hour, live music or a seasonal menu.\n\nFor a birthday, an anniversary or dinner with a larger group, reserve ahead: popular places fill up on Friday and Saturday evenings, and some ask large groups to choose a set menu. If you have dietary needs, call and ask before you go.",
+    "replaces": "Browse local restaurants in Seattle and decide where to eat, with each place's address and phone number in one list. Open a listing for opening hours, photos and a map location, or use the search box to look for a place by name or street."
   },
   {
     "slug": "real-estate-agencies",
     "name": "Real Estate Agencies",
     "count": 7,
-    "description": "Find Real Estate Agencies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then contact the agency about what you need."
+    "description": "Find real estate agencies in Seattle — brokerages that help you buy, sell or rent homes, condos and investment property.\n\n## How to choose a real estate agency in Seattle\n\nAn agency gives you a team rather than one person: agents who know different neighborhoods, help with marketing a listing, and staff who handle the paperwork and closing. Most agencies in the Seattle area list homes through the Northwest Multiple Listing Service (NWMLS), so buyers’ agents across the region can see them.\n\nReal estate brokers in Washington are licensed by the Department of Licensing, and you can check a license online. When you meet an agency, ask about recent sales in your area, how they will market your home or search for one, and how commissions and fees work — and get it in writing.",
+    "replaces": "Find Real Estate Agencies in Seattle, with each local office's address and phone number listed together. Open a listing for opening hours, photos and a map location, then contact the agency about what you need."
   },
   {
     "slug": "auto-parts",
     "name": "Auto Parts",
     "count": 6,
-    "description": "Browse Auto Parts Stores in Seattle with each shop's address and phone number in one list. Open a listing to check opening hours, see photos and find the store on the map before you stop by."
+    "description": "Find auto parts stores in Seattle — new, used and aftermarket parts, accessories, batteries and supplies for DIY repairs.\n\n## Buying auto parts in Seattle: OEM, aftermarket or used\n\nWhether you fix your own car or bring a part to your mechanic, it helps to know the options. OEM parts are made by the car’s manufacturer and fit exactly. Aftermarket parts come from other makers, often cost less and vary in quality by brand. Used parts from salvage yards can be a smart choice for older cars and body panels.\n\nTo get the right part the first time, have your VIN, year, make, model and engine size ready when you call. Ask about the return policy and warranty, especially for electrical parts, which often cannot be returned once installed.",
+    "replaces": "Browse Auto Parts Stores in Seattle with each shop's address and phone number in one list. Open a listing to check opening hours, see photos and find the store on the map before you stop by."
   },
   {
     "slug": "car-wash",
     "name": "Car Wash",
     "count": 5,
-    "description": "Find a Car Wash in Seattle, with local businesses listed by address and phone number on one page. Open a listing for opening hours, photos and a map location, or search the list by name or street."
+    "description": "Find car washes in Seattle — automatic and touchless washes, hand washes, self-service bays and monthly wash memberships.\n\n## Keeping your car clean in Seattle rain\n\nRain does not clean a car. Seattle roads leave a film of grime and oil on the paint, and in winter de-icer as well, so regular washing is the simplest way to protect it. An underbody wash helps too, especially after trips over the mountain passes.\n\nTouchless washes are gentle on paint but may leave heavy dirt behind; soft-touch washes clean better when the equipment is well kept; a hand wash takes longer and is the most careful. If you wash often, a monthly membership can be worth it.",
+    "replaces": "Find a Car Wash in Seattle, with local businesses listed by address and phone number on one page. Open a listing for opening hours, photos and a map location, or search the list by name or street."
   },
   {
     "slug": "tires-tire-shops",
     "name": "Tires & Tire Shops",
     "count": 4,
-    "description": "Browse Tire Shops in Seattle, with each local shop's address and phone number in one list. Open a listing for opening hours, photos and a map location, then call ahead to ask about the service you need."
+    "description": "Find tire shops in Seattle — new and used tires, installation, rotation, balancing, alignment and seasonal tire changes.\n\n## Choosing tires for Seattle roads\n\nGood tires matter more in Seattle than in many cities: the roads are wet for much of the year, and on the hills stopping distance counts. Check your tread regularly — worn tires lose grip in the rain long before they look bald.\n\nMany drivers in the city manage with all-season tires, but if you cross the Cascade passes in winter, consider winter or all-weather tires and carry chains — they are sometimes required on the passes. Studded tires are allowed in Washington only in the winter season, from November 1 to March 31.\n\nAsk the shop about rotation and balancing with your purchase, and about an alignment check.",
+    "replaces": "Browse Tire Shops in Seattle, with each local shop's address and phone number in one list. Open a listing for opening hours, photos and a map location, then call ahead to ask about the service you need."
   },
   {
     "slug": "auto-glass",
     "name": "Auto Glass",
     "count": 4,
-    "description": "Find Auto Glass Repair in Seattle from local companies, with addresses and phone numbers listed together. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about your vehicle."
+    "description": "Find auto glass repair in Seattle — windshield chip and crack repair, windshield replacement and side and rear window replacement.\n\n## Windshield repair and replacement\n\nA small chip can often be repaired in under an hour, and it is worth doing soon: temperature changes and road vibration can turn a chip into a long crack, and then the whole windshield has to be replaced.\n\nMany newer cars have cameras and sensors behind the windshield for lane keeping and automatic braking. After a replacement these systems often need to be recalibrated, so ask whether the shop does calibration. Check your insurance too — comprehensive coverage often pays for glass repair, and many shops can bill the insurer directly.\n\nMany auto glass companies in the area offer mobile service at your home or office — in Seattle and as far north as Everett.",
+    "replaces": "Find Auto Glass Repair in Seattle from local companies, with addresses and phone numbers listed together. Open a listing to see opening hours, photos and where the company is on the map, then call to ask about your vehicle."
   }
 ]
