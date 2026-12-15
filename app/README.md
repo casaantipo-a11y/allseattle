@@ -776,7 +776,9 @@ server confirms, no names / emails / phones in parameters, load only after cooki
   needs a token from the client's Events Manager — not done.
 - **Beyond the doc**: a banner place bought online also sends `InitiateCheckout` / `Purchase` with
   `content_category: 'banner'`, and an owner adding a business in the account sends the same `Lead` as the form.
-- **Left to the owner**: the Privacy Policy page (CMS content, not code) must mention the Meta Pixel.
+- **Privacy Policy** (CMS content, edited on production 15.12.2026 with the client's OK): the Meta Pixel is named in
+  what we collect, how we use it, who we share with (Meta Platforms), cookies and choices; "Last updated" moved to Dec 15.
+  A fresh seed has only the placeholder, so repeat this text on any new database.
 
 ## Environment
 
