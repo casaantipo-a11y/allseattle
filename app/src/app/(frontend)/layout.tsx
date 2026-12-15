@@ -7,9 +7,11 @@ import { Announcements } from '@/components/Announcements'
 import { CookieConsent } from '@/components/CookieConsent'
 import { HeroBanner } from '@/components/HeroBanner'
 import { HiddenOn } from '@/components/HiddenOn'
+import { MetaPixel } from '@/components/MetaPixel'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteViewBeacon } from '@/components/ViewBeacon'
+import { META_PIXEL_ID } from '@/lib/meta-pixel'
 import { getSiteSettings } from '@/lib/queries'
 import { siteUrl } from '@/lib/site'
 
@@ -95,6 +97,7 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         <SiteFooter />
         <AdminNotes />
         <CookieConsent gaId={settings.ga4MeasurementId} />
+        <MetaPixel id={META_PIXEL_ID} />
         <SiteViewBeacon />
       </body>
     </html>

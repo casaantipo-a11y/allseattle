@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
+import { pixelCustom } from '@/lib/pixel'
+
 import { Field as BaseField, FormMessage, focusFirstError, fixMessage, formInputs, type Option } from './fields'
 import { PhotoPicker, usePhotos, type Photo } from './photos'
 
@@ -157,6 +159,7 @@ export function ListingForm({
         setFailures((n) => n + 1)
         return
       }
+      if (!id) pixelCustom('ListingCreated', { listing_type: kind })
       setMessage(body.message ?? 'Sent for review.')
       setState('done')
       router.refresh()

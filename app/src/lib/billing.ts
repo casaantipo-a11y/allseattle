@@ -122,7 +122,8 @@ export async function startPackageCheckout(customer: Customer, bizId: number, pa
       'POST',
       '/checkout/sessions',
       packageSessionParams(biz, pkg, { customer: await stripeCustomerFor(customer) }, { businessId: biz.id, packageId: pkg.id, customerId: customer.id }, {
-        success: `/account/business/${biz.id}/package?paid=1`,
+        // pkg, v and sid feed the Meta Pixel Purchase on the page Stripe returns to (once per sid)
+        success: `/account/business/${biz.id}/package?paid=1&pkg=${encodeURIComponent(pkg.name)}&v=${pkg.priceMonthly}&sid={CHECKOUT_SESSION_ID}`,
         cancel: `/account/business/${biz.id}/package`,
       }),
     )

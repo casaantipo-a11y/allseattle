@@ -5,6 +5,7 @@ import { notFound, redirect } from 'next/navigation'
 import { AccountShell } from '@/components/account/AccountShell'
 import { ManageBilling, PackagePicker } from '@/components/account/PackagePicker'
 import { ContactEmail } from '@/components/ContactEmail'
+import { PixelPurchase, type PurchaseQuery } from '@/components/PixelPurchase'
 import { getCustomer } from '@/lib/account'
 import { effectivePackage, priceText } from '@/lib/business'
 import { myBusiness } from '@/lib/business-cabinet'
@@ -17,7 +18,7 @@ import { rowId } from '@/lib/row-id'
 
 export const metadata: Metadata = { title: 'Package' }
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string }> }
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string } & PurchaseQuery> }
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: SITE_TZ })
 
@@ -33,12 +34,15 @@ const STATUS: Record<string, string> = {
 export default async function BusinessPackagePage({ params, searchParams }: Props) {
   const { id } = await params
   if (!/^\d+$/.test(id)) notFound()
-  const paid = (await searchParams).paid === '1'
+  const sp = await searchParams
+  const paid = sp.paid === '1'
+  // what Stripe's return link carries for the Meta Pixel Purchase (components/PixelPurchase.tsx); kept through a login
+  const back = paid ? `?${new URLSearchParams(Object.entries({ paid: '1', pkg: sp.pkg, v: sp.v, sid: sp.sid }).filter((e): e is [string, string] => typeof e[1] === 'string'))}` : ''
   const me = await getCustomer()
   // Back from Stripe but signed out (e.g. an admin tab in the same browser took over the shared
   // login cookie): keep ?paid=1, so the login page says the payment went through (client,
   // 22.10.2026: "it threw me out, looks like a scam").
-  if (!me) redirect(`/account/login?next=${encodeURIComponent(`/account/business/${id}/package${paid ? '?paid=1' : ''}`)}`)
+  if (!me) redirect(`/account/login?next=${encodeURIComponent(`/account/business/${id}/package${back}`)}`)
   const [mine, packages] = await Promise.all([myBusiness(me, rowId(id)), getPackages()])
   if (!mine) notFound()
   const { biz } = mine
@@ -61,6 +65,7 @@ export default async function BusinessPackagePage({ params, searchParams }: Prop
         </>
       }
     >
+      {paid ? <PixelPurchase query={sp} /> : null}
       {paid ? (
         <div className="success-panel mb-6" role="status">
           <div>

@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 
 import { AccountShell } from '@/components/account/AccountShell'
 import { ManageBilling } from '@/components/account/PackagePicker'
+import { PixelPurchase, type PurchaseQuery } from '@/components/PixelPurchase'
 import { getCustomer } from '@/lib/account'
 import { myAds } from '@/lib/ad-billing'
 import { mediaUrl } from '@/lib/media'
@@ -12,7 +13,7 @@ import type { AdSlot, Banner, Media } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'My ads' }
 
-type Props = { searchParams: Promise<{ paid?: string }> }
+type Props = { searchParams: Promise<{ paid?: string } & PurchaseQuery> }
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: SITE_TZ })
 
@@ -27,10 +28,12 @@ function stateOf(b: Banner, now = new Date()) {
 // "My ads" (stage 3, step 5): banner places the account bought online — status,
 // impressions and clicks, the picture upload and billing.
 export default async function MyAdsPage({ searchParams }: Props) {
-  const paid = (await searchParams).paid === '1'
+  const sp = await searchParams
+  const paid = sp.paid === '1'
+  const back = paid ? `?${new URLSearchParams(Object.entries({ paid: '1', pkg: sp.pkg, v: sp.v, sid: sp.sid }).filter((e): e is [string, string] => typeof e[1] === 'string'))}` : ''
   const me = await getCustomer()
   // Keep ?paid=1 through the login page (see the package page).
-  if (!me) redirect(`/account/login?next=${encodeURIComponent(`/account/ads${paid ? '?paid=1' : ''}`)}`)
+  if (!me) redirect(`/account/login?next=${encodeURIComponent(`/account/ads${back}`)}`)
   const ads = await myAds(me.id)
 
   return (
@@ -51,6 +54,7 @@ export default async function MyAdsPage({ searchParams }: Props) {
         </>
       }
     >
+      {paid ? <PixelPurchase query={sp} category="banner" /> : null}
       {paid ? (
         <div className="success-panel mb-6" role="status">
           <div>Payment received — thank you! Your place appears here within a minute (refresh the page); then upload the banner picture.</div>

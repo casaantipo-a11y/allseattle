@@ -107,7 +107,8 @@ export async function startAdCheckout(customer: Customer, fd: FormData): Promise
       metadata: meta,
       // No custom_text: Stripe's Managed Payments (on by default for new accounts) rejects it.
       // The monthly-charge consent is the checkbox on our page before this step.
-      success_url: absoluteUrl('/account/ads?paid=1'),
+      // pkg, v and sid feed the Meta Pixel Purchase on the page Stripe returns to (once per sid)
+      success_url: absoluteUrl(`/account/ads?paid=1&pkg=${encodeURIComponent(`Banner ${slot.code}`)}&v=${placement.price}&sid={CHECKOUT_SESSION_ID}`),
       cancel_url: absoluteUrl(`/account/ads/new?slot=${encodeURIComponent(slot.code)}`),
     })
     return { ok: true, id: slot.id, message: 'Redirecting to payment…', url: session.url }

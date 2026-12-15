@@ -5,6 +5,8 @@ import Script from 'next/script'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
+import { pixelTrack } from '@/lib/pixel'
+
 import { TURNSTILE_SCRIPT, useTurnstile } from '../useTurnstile'
 
 // The account forms (stage 3) in the site's form style (.field / .field-error,
@@ -137,6 +139,7 @@ export function AccountForm({
         router.refresh()
         return
       }
+      if (mode === 'register') pixelTrack('CompleteRegistration', { content_name: 'Account', status: true })
       setMessage(
         mode === 'forgot'
           ? 'If an account with this email exists, we sent a link to reset the password. Check your inbox.'

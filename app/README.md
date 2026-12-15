@@ -754,6 +754,30 @@ isn't running there is nothing to refresh.
 | `pnpm generate:types` | regenerates `src/payload-types.ts` after changing collections |
 | `pnpm migrate` / `pnpm migrate:create` | run / create database migrations |
 
+## Meta Pixel (15.12.2026)
+
+The client's ad pixel (`AllSeattle.org Pixel`, ID in `src/lib/meta-pixel.ts`, `META_PIXEL_ID` overrides it).
+Andrey's instruction is a Google Doc "AllSeattle Meta Pixel"; the rules it sets: events only after the
+server confirms, no names / emails / phones in parameters, load only after cookie consent.
+
+- **Consent**: the choice lives in `src/lib/consent.ts` (shared by the banner, GA4 and the pixel). `MetaPixel.tsx`
+  (in the layout) adds the base code only after "Accept" and sends a `PageView` on every route change;
+  the snippet's `<noscript>` image is left out on purpose (it would load without consent).
+- **Events**: `src/lib/pixel.ts` (`pixelTrack`, `pixelCustom`) — a no-op until `fbq` exists. Lead on
+  `/add-business` (`business-registration`, with the package name) and "Place an ad" (`ad-inquiry`) and Contact
+  on "Request a price" are in `SubmissionForm.tsx` (`trackSent`), after the server's OK. `ViewContent` on
+  `/advertise` (`PixelEvent`), `ChoosePackage` (`ChoosePackageLink`), `CompleteRegistration` (`AccountForm`),
+  `InitiateCheckout` (`PackagePicker`, `AdForms`, 200 ms before the redirect), Contact for phone / website
+  clicks (`TrackedLink`), `ListingCreated` (`ListingForm`), `NewsletterSignup` (`NewsletterWidget`).
+- **Purchase**: the Stripe success URLs carry `pkg`, `v` (price before tax) and `sid={CHECKOUT_SESSION_ID}`;
+  `PixelPurchase` on `/account/business/[id]/package?paid=1`, `/account/ads?paid=1` and `/pay/thanks` sends it
+  once per `sid` (localStorage). It is a browser event: a buyer who declined cookies, or closed the tab before
+  the return, is not counted. A server-side Conversions API call from the webhook would count every payment but
+  needs a token from the client's Events Manager — not done.
+- **Beyond the doc**: a banner place bought online also sends `InitiateCheckout` / `Purchase` with
+  `content_category: 'banner'`, and an owner adding a business in the account sends the same `Lead` as the form.
+- **Left to the owner**: the Privacy Policy page (CMS content, not code) must mention the Meta Pixel.
+
 ## Environment
 
 All variables are listed in `.env.example` and validated at startup (`src/env.ts`) — a missing

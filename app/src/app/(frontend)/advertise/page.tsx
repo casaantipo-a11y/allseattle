@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { ChoosePackageLink } from '@/components/ChoosePackageLink'
+import { PixelEvent } from '@/components/PixelEvent'
 import { RichText } from '@/components/RichText'
 import { ContactEmail } from '@/components/ContactEmail'
 import { PlacementPrices } from '@/components/PlacementPrices'
@@ -95,6 +97,7 @@ export default async function AdvertisePage({ searchParams }: Props) {
 
   return (
     <main id="content" data-page="advertise">
+      <PixelEvent name="ViewContent" params={{ content_name: 'Pricing', content_category: 'advertise' }} />
       <section className="section">
         <div className="container">
           <div className="section-intro">
@@ -161,12 +164,14 @@ export default async function AdvertisePage({ searchParams }: Props) {
                   </ul>
                   {/* Bought online from the account when it has a price and Stripe is on
                       (stage 3); otherwise the inquiry form below, as before. */}
-                  <a
+                  <ChoosePackageLink
                     href={p.priceMonthly > 0 && stripeEnabled() ? '/account/business' : `/advertise?package=${p.id}#inquiry`}
                     className={`btn btn-block${featured ? '' : ' btn-outline'}`}
+                    name={p.name}
+                    price={p.priceMonthly}
                   >
                     Choose {p.name}
-                  </a>
+                  </ChoosePackageLink>
                 </div>
               )
             })}

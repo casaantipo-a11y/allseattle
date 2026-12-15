@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
+import { pixelThenGo, pixelTrack } from '@/lib/pixel'
+
 import { Field, FormMessage, formInputs, type Option } from './fields'
 import { PhotoPicker, usePhotos, type Photo } from './photos'
 
@@ -31,7 +33,9 @@ export function AdCheckoutForm({ slots, chosen, price, values = {} }: { slots: (
     const res = await fetch('/api/account/ads/checkout', { method: 'POST', body: fd, credentials: 'include' }).catch(() => null)
     const body = ((await res?.json().catch(() => ({}))) ?? {}) as Body
     if (res?.ok && body.url) {
-      window.location.href = body.url
+      // a banner place is not a package: its own content_category, the price shown on this page
+      pixelTrack('InitiateCheckout', { content_name: `Banner ${String(fd.get('slot') ?? '')}`, content_category: 'banner', value: Number(price.replace(/[^0-9.]/g, '')) || 0, currency: 'USD' })
+      pixelThenGo(body.url)
       return
     }
     setErrors(body.fieldErrors ?? {})

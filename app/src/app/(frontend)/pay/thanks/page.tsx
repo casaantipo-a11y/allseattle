@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { PixelPurchase, type PurchaseQuery } from '@/components/PixelPurchase'
+
 export const metadata: Metadata = { title: 'Thank you', robots: { index: false, follow: false } }
 
-export default function PayThanksPage() {
+export default async function PayThanksPage({ searchParams }: { searchParams: Promise<PurchaseQuery> }) {
   return (
     <main id="content">
+      <PixelPurchase query={await searchParams} />
       <section className="section">
         <div className="container">
           <div className="section-head">

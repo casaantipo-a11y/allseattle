@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from 'react'
 
+import { pixelCustom } from '@/lib/pixel'
+
 // The News sidebar's Newsletter box, back from the prototype (news.js) at the
 // client's request (12.10.2026): an email field, Subscribe and Unsubscribe.
 // Unlike the prototype it is real — the address and the button pressed land in
@@ -25,6 +27,7 @@ export function NewsletterWidget() {
       const res = await fetch('/api/forms/newsletter', { method: 'POST', body: fd })
       const data = (await res.json()) as { ok?: boolean; message?: string; error?: string; fieldErrors?: Record<string, string> }
       if (res.ok && data.ok) {
+        if (fd.get('action') === 'subscribe') pixelCustom('NewsletterSignup')
         setMessage(data.message ?? 'Done.')
         setState('done')
         return

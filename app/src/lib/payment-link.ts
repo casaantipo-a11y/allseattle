@@ -124,7 +124,7 @@ export async function checkoutForLink(token: string): Promise<{ kind: 'invalid' 
     const session = await stripe<{ url: string }>(
       'POST',
       '/checkout/sessions',
-      packageSessionParams(biz, pkg, { customer_email: biz.paymentLinkSentTo }, { businessId: biz.id, packageId: pkg.id, via: 'link' }, { success: '/pay/thanks', cancel: '/' }),
+      packageSessionParams(biz, pkg, { customer_email: biz.paymentLinkSentTo }, { businessId: biz.id, packageId: pkg.id, via: 'link' }, { success: `/pay/thanks?pkg=${encodeURIComponent(pkg.name)}&v=${pkg.priceMonthly}&sid={CHECKOUT_SESSION_ID}`, cancel: '/' }),
     )
     return { kind: 'ok', url: session.url }
   } catch (e) {

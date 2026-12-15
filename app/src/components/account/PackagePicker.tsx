@@ -2,17 +2,22 @@
 
 import { useState } from 'react'
 
+import { pixelThenGo, pixelTrack } from '@/lib/pixel'
+
 // Choosing a package for a business in the account (stage 3, step 4): pick one,
 // agree to the monthly charge, go to Stripe Checkout. Packages without a price
 // are arranged with the team. "Manage billing" opens Stripe's portal.
 
 export type PackageOption = { id: number; name: string; price: string; priceMonthly: number; features: string[]; current: boolean }
 
-async function go(url: string, body: unknown): Promise<string | null> {
+async function go(url: string, body: unknown, onStart?: () => void): Promise<string | null> {
   const res = await fetch(url, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string; fieldErrors?: Record<string, string> }
   if (res.ok && json.url) {
-    window.location.href = json.url
+    if (onStart) {
+      onStart()
+      pixelThenGo(json.url)
+    } else window.location.href = json.url
     return null
   }
   return json.fieldErrors?.consent ?? json.error ?? 'Something went wrong. Please try again.'
@@ -34,7 +39,10 @@ export function PackagePicker({ businessId, packages }: { businessId: number; pa
     }
     setBusy(true)
     setError(null)
-    const err = await go('/api/account/billing/checkout', { businessId, packageId: pkg.id, consent })
+    // InitiateCheckout once the server has created the Stripe session, just before the redirect.
+    const err = await go('/api/account/billing/checkout', { businessId, packageId: pkg.id, consent }, () =>
+      pixelTrack('InitiateCheckout', { content_name: pkg.name, value: pkg.priceMonthly, currency: 'USD' }),
+    )
     if (err) {
       setError(err)
       setBusy(false)

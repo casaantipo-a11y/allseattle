@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
+import { pixelTrack } from '@/lib/pixel'
+
 import { Field, FormMessage, formInputs } from './fields'
 import { BODY_LIMIT, PhotoPicker, usePhotos, type Photo } from './photos'
 
@@ -79,6 +81,7 @@ export function BusinessForm({
         setState('idle')
         return
       }
+      if (!id) pixelTrack('Lead', { content_name: 'Add business form', content_category: 'business_listing' })
       setMessage(body.message ?? 'Saved.')
       setState('done')
       router.refresh()
