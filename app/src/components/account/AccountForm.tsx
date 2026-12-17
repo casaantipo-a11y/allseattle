@@ -5,7 +5,7 @@ import Script from 'next/script'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
-import { pixelTrack } from '@/lib/pixel'
+import { newEventId, pixelTrack } from '@/lib/pixel'
 
 import { TURNSTILE_SCRIPT, useTurnstile } from '../useTurnstile'
 
@@ -90,6 +90,9 @@ export function AccountForm({
       }
       fd.set('cf-turnstile-response', answer)
     }
+    // CompleteRegistration is sent from the server too: the shared id, only when cookies were accepted.
+    const eventId = mode === 'register' ? newEventId() : null
+    if (eventId) fd.set('px_id', eventId)
     try {
       const jsonPost = (url: string, body: unknown, method = 'POST') =>
         fetch(url, { method, credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -139,7 +142,7 @@ export function AccountForm({
         router.refresh()
         return
       }
-      if (mode === 'register') pixelTrack('CompleteRegistration', { content_name: 'Account', status: true })
+      if (mode === 'register') pixelTrack('CompleteRegistration', { content_name: 'Account', status: true }, eventId)
       setMessage(
         mode === 'forgot'
           ? 'If an account with this email exists, we sent a link to reset the password. Check your inbox.'

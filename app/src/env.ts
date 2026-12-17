@@ -32,6 +32,8 @@ const schema = z.object({
   STRIPE_MANAGED_PAYMENTS: optional,
   STRIPE_TAX_CODE: optional,
   CRON_SECRET: optional,
+  META_CAPI_TOKEN: optional,
+  META_TEST_EVENT_CODE: optional,
   TICKETMASTER_API_KEY: optional,
   SEED_ADMIN_EMAIL: optional,
   SEED_ADMIN_PASSWORD: optional,

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
+import { useChosenPackage } from '@/lib/chosen-package'
 import { pixelTrack } from '@/lib/pixel'
 
 import { Field, FormMessage, formInputs } from './fields'
@@ -44,6 +45,8 @@ export function BusinessForm({
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [message, setMessage] = useState<string | null>(null)
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [newId, setNewId] = useState<number | null>(null)
+  const savedPkg = useChosenPackage()
   const [chosen, setChosen] = useState<number[]>(initialChosen)
   const [hours, setHours] = useState<Hours[]>(initialHours.length ? initialHours : [{ days: '', time: '' }])
   const logoPhotos = usePhotos('logo', logo, 1)
@@ -74,7 +77,7 @@ export function BusinessForm({
     setMessage(null)
     try {
       const res = await fetch(id ? `/api/account/business/${id}` : '/api/account/business', { method: 'POST', body: fd, credentials: 'include' })
-      const body = (await res.json().catch(() => ({}))) as { message?: string; error?: string; fieldErrors?: Record<string, string> }
+      const body = (await res.json().catch(() => ({}))) as { message?: string; error?: string; fieldErrors?: Record<string, string>; id?: number }
       if (!res.ok) {
         setErrors(body.fieldErrors ?? {})
         setMessage(res.status === 413 ? 'Too many new photos for one save — remove some and add them after saving.' : (body.error ?? 'Something went wrong. Please try again.'))
@@ -82,6 +85,7 @@ export function BusinessForm({
         return
       }
       if (!id) pixelTrack('Lead', { content_name: 'Add business form', content_category: 'business_listing' })
+      if (!id && body.id) setNewId(body.id)
       setMessage(body.message ?? 'Saved.')
       setState('done')
       router.refresh()
@@ -99,8 +103,14 @@ export function BusinessForm({
         </div>
         <h3>Thank you!</h3>
         <p>{message}</p>
-        <div className="mt-4">
-          <Link href="/account/business" className="btn">
+        <div className="mt-4 flex flex-wrap gap-3">
+          {/* The package chosen on /advertise before this business existed: on to its payment */}
+          {newId && savedPkg ? (
+            <Link href={`/account/business/${newId}/package?package=${savedPkg.id}`} className="btn">
+              Continue to payment — {savedPkg.name}
+            </Link>
+          ) : null}
+          <Link href="/account/business" className={newId && savedPkg ? 'btn btn-outline' : 'btn'}>
             My business
           </Link>
         </div>

@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import { z } from 'zod'
 
 import { HONEYPOT, clientIp, turnstileOk } from '@/lib/forms'
+import { eventIdFrom, refererOf, requestUser, sendCapi } from '@/lib/meta-capi'
 
 // POST /api/account/register — sign-up for a site account (stage 3). The only way
 // to create a customer: the REST create is closed (collections/Customers.ts).
@@ -78,6 +79,18 @@ export async function POST(req: Request) {
     if (await taken().catch(() => false)) return takenAnswer()
     console.error('[account] sign-up failed', e)
     return json({ error: 'Something went wrong on our side. Please try again in a minute.' }, 500)
+  }
+  // CompleteRegistration for Meta from the server too (Conversions API), same event_id as the browser's —
+  // present only when the visitor accepted cookies.
+  const pixelId = eventIdFrom(fd.get('px_id'))
+  if (pixelId) {
+    await sendCapi({
+      name: 'CompleteRegistration',
+      id: pixelId,
+      url: refererOf(req),
+      user: { ...requestUser(req, ip), email: d.email, phone: d.phone },
+      custom: { content_name: 'Account', status: true },
+    })
   }
   return json(ok)
 }

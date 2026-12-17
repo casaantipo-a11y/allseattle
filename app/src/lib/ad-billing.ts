@@ -72,7 +72,7 @@ export async function slotByCode(code: string) {
 }
 
 /** Stripe Checkout for a banner place (one slot code). */
-export async function startAdCheckout(customer: Customer, fd: FormData): Promise<CabinetResult & { url?: string }> {
+export async function startAdCheckout(customer: Customer, fd: FormData, px: Record<string, string> = {}): Promise<CabinetResult & { url?: string }> {
   if (!stripeEnabled()) return fail(503, NOT_SET_UP)
   const found = await slotByCode(String(fd.get('slot') ?? ''))
   if (!found) return fail(400, CHECK, { slot: 'Choose a place' })
@@ -104,7 +104,7 @@ export async function startAdCheckout(customer: Customer, fd: FormData): Promise
         },
       ],
       subscription_data: { description: `Banner ${slot.name} for ${parsed.data.advertiser}`, metadata: meta },
-      metadata: meta,
+      metadata: px.px ? { ...meta, ...px, px_name: `Banner ${slot.code}`, px_cat: 'banner' } : meta,
       // No custom_text: Stripe's Managed Payments (on by default for new accounts) rejects it.
       // The monthly-charge consent is the checkbox on our page before this step.
       // pkg, v and sid feed the Meta Pixel Purchase on the page Stripe returns to (once per sid)

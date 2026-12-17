@@ -88,7 +88,7 @@ export async function stripe<T = Record<string, unknown>>(method: 'GET' | 'POST'
   return json as T
 }
 
-export type StripeEvent = { id: string; type: string; data: { object: Record<string, unknown> } }
+export type StripeEvent = { id: string; type: string; created?: number; data: { object: Record<string, unknown> } }
 
 /**
  * Checks a webhook's `Stripe-Signature` (HMAC-SHA256 of "timestamp.body" with the

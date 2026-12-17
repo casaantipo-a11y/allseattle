@@ -165,8 +165,9 @@ export default async function AdvertisePage({ searchParams }: Props) {
                   {/* Bought online from the account when it has a price and Stripe is on
                       (stage 3); otherwise the inquiry form below, as before. */}
                   <ChoosePackageLink
-                    href={p.priceMonthly > 0 && stripeEnabled() ? '/account/business' : `/advertise?package=${p.id}#inquiry`}
+                    href={p.priceMonthly > 0 && stripeEnabled() ? `/account/business?package=${p.id}` : `/advertise?package=${p.id}#inquiry`}
                     className={`btn btn-block${featured ? '' : ' btn-outline'}`}
+                    id={p.id}
                     name={p.name}
                     price={p.priceMonthly}
                   >

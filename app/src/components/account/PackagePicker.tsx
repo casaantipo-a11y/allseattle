@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 
+import { useChosenPackage } from '@/lib/chosen-package'
+import { readConsent } from '@/lib/consent'
 import { pixelThenGo, pixelTrack } from '@/lib/pixel'
 
 // Choosing a package for a business in the account (stage 3, step 4): pick one,
@@ -23,9 +25,15 @@ async function go(url: string, body: unknown, onStart?: () => void): Promise<str
   return json.fieldErrors?.consent ?? json.error ?? 'Something went wrong. Please try again.'
 }
 
-export function PackagePicker({ businessId, packages }: { businessId: number; packages: PackageOption[] }) {
+export function PackagePicker({ businessId, packages, preselect }: { businessId: number; packages: PackageOption[]; preselect?: number }) {
   const buyable = packages.filter((p) => p.priceMonthly > 0)
-  const [chosen, setChosen] = useState<number | null>(buyable.find((p) => !p.current)?.id ?? null)
+  // The package picked with "Choose …" on /advertise comes in the link (?package=) or from the browser's memory
+  // (the way here went through login / sign-up); otherwise the first one that is not the current.
+  const fromLink = buyable.find((p) => p.id === preselect && !p.current)?.id
+  const saved = useChosenPackage()
+  const fromMemory = buyable.find((p) => p.id === saved?.id && !p.current)?.id
+  const [picked, setChosen] = useState<number | null>(null)
+  const chosen = picked ?? fromLink ?? fromMemory ?? buyable.find((p) => !p.current)?.id ?? null
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -40,7 +48,7 @@ export function PackagePicker({ businessId, packages }: { businessId: number; pa
     setBusy(true)
     setError(null)
     // InitiateCheckout once the server has created the Stripe session, just before the redirect.
-    const err = await go('/api/account/billing/checkout', { businessId, packageId: pkg.id, consent }, () =>
+    const err = await go('/api/account/billing/checkout', { businessId, packageId: pkg.id, consent, px: readConsent() === 'granted' }, () =>
       pixelTrack('InitiateCheckout', { content_name: pkg.name, value: pkg.priceMonthly, currency: 'USD' }),
     )
     if (err) {

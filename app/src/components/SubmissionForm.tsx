@@ -3,7 +3,7 @@
 import Script from 'next/script'
 import { useRef, useState, type FormEvent } from 'react'
 
-import { pixelTrack } from '@/lib/pixel'
+import { newEventId, pixelTrack } from '@/lib/pixel'
 
 import { TURNSTILE_SCRIPT, useTurnstile } from './useTurnstile'
 
@@ -92,12 +92,12 @@ function PhotoInput(props: { id: string; name: string; 'aria-describedby'?: stri
 
 // Meta Pixel event for a form the server has accepted (client's spec, 15.12.2026). Only after
 // the success answer, never on the button click. No personal data goes in.
-function trackSent(form: string, fd: FormData, fields: FieldSpec[]) {
+function trackSent(form: string, fd: FormData, fields: FieldSpec[], eventId: string | null) {
   if (form === 'business-registration') {
     const pkg = fields.find((f) => f.name === 'desiredPackage')?.options?.find((o) => o.value === fd.get('desiredPackage'))?.label
-    pixelTrack('Lead', { content_name: 'Add business form', content_category: 'business_listing', ...(pkg ? { package: pkg } : {}) })
+    pixelTrack('Lead', { content_name: 'Add business form', content_category: 'business_listing', ...(pkg ? { package: pkg } : {}) }, eventId)
   } else if (form === 'ad-inquiry') {
-    pixelTrack('Lead', { content_name: 'Place an ad form', content_category: 'advertising' })
+    pixelTrack('Lead', { content_name: 'Place an ad form', content_category: 'advertising' }, eventId)
   } else if (form === 'price-request') {
     pixelTrack('Contact', { content_name: 'Request a price', content_category: 'directory' })
   }
@@ -139,6 +139,9 @@ export function SubmissionForm({
     try {
       const fd = new FormData(formEl)
       if (answer) fd.set('cf-turnstile-response', answer)
+      // The two forms that count as a Lead are also sent from the server: the shared id (only when cookies were accepted).
+      const eventId = form === 'business-registration' || form === 'ad-inquiry' ? newEventId() : null
+      if (eventId) fd.set('px_id', eventId)
       // Photos go out scaled to 1600px (stage 3): Vercel takes at most 4.5 MB per
       // request, and five phone photos are well over that. The server makes its own sizes.
       for (const name of new Set([...fd.entries()].filter(([, v]) => v instanceof File && v.size).map(([k]) => k))) {
@@ -149,7 +152,7 @@ export function SubmissionForm({
       const res = await fetch(`/api/forms/${form}`, { method: 'POST', body: fd })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string; fieldErrors?: Record<string, string> }
       if (res.ok && data.ok) {
-        trackSent(form, fd, fields)
+        trackSent(form, fd, fields, eventId)
         setState('done')
         setMessage(data.message ?? 'Thanks! We received your request.')
         return

@@ -24,8 +24,15 @@ function whenReady(run: (fbq: Fbq) => void) {
   }, 100)
 }
 
-/** A standard Meta event: Lead, ViewContent, Contact, CompleteRegistration, InitiateCheckout, Purchase. */
-export const pixelTrack = (event: string, params?: Params) => whenReady((fbq) => (params ? fbq('track', event, params) : fbq('track', event)))
+/** A fresh id for an event the server will send too (Conversions API) — only for a visitor who accepted
+ *  cookies, so its presence in a request is also the server's proof of consent. The browser and the server
+ *  use the same id, which is how Meta counts the event once. */
+export const newEventId = () => (readConsent() === 'granted' ? crypto.randomUUID() : null)
+
+/** A standard Meta event: Lead, ViewContent, Contact, CompleteRegistration, InitiateCheckout, Purchase.
+ *  `eventId` is the deduplication id shared with the server's copy of the event. */
+export const pixelTrack = (event: string, params?: Params, eventId?: string | null) =>
+  whenReady((fbq) => (eventId ? fbq('track', event, params ?? {}, { eventID: eventId }) : params ? fbq('track', event, params) : fbq('track', event)))
 
 /** A custom event: ChoosePackage, ListingCreated, NewsletterSignup. */
 export const pixelCustom = (event: string, params?: Params) => whenReady((fbq) => (params ? fbq('trackCustom', event, params) : fbq('trackCustom', event)))

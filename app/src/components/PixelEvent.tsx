@@ -11,11 +11,14 @@ export function PixelEvent({
   custom,
   params,
   once,
+  eventId,
 }: {
   name: string
   custom?: boolean
   params?: Record<string, string | number | boolean>
   once?: string
+  /** The id the server's copy of the event carries (Conversions API), so Meta counts it once. */
+  eventId?: string
 }) {
   const json = JSON.stringify(params ?? null)
   useEffect(() => {
@@ -29,7 +32,8 @@ export function PixelEvent({
       }
     }
     const p = JSON.parse(json) as Record<string, string | number | boolean> | null
-    ;(custom ? pixelCustom : pixelTrack)(name, p ?? undefined)
-  }, [name, custom, json, once])
+    if (custom) pixelCustom(name, p ?? undefined)
+    else pixelTrack(name, p ?? undefined, eventId)
+  }, [name, custom, json, once, eventId])
   return null
 }

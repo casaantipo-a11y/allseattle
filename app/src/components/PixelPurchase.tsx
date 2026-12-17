@@ -14,5 +14,5 @@ export function PixelPurchase({ query, category }: { query: PurchaseQuery; categ
   const value = Number(one(query.v))
   const sid = one(query.sid)
   if (!name || !(value > 0) || value > 100000 || !/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) return null
-  return <PixelEvent name="Purchase" params={{ content_name: name, ...(category ? { content_category: category } : {}), value, currency: 'USD' }} once={sid} />
+  return <PixelEvent name="Purchase" params={{ content_name: name, ...(category ? { content_category: category } : {}), value, currency: 'USD' }} once={sid} eventId={sid} />
 }

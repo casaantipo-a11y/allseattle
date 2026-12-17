@@ -776,6 +776,19 @@ server confirms, no names / emails / phones in parameters, load only after cooki
   needs a token from the client's Events Manager — not done.
 - **Beyond the doc**: a banner place bought online also sends `InitiateCheckout` / `Purchase` with
   `content_category: 'banner'`, and an owner adding a business in the account sends the same `Lead` as the form.
+- **Conversions API** (17.12.2026, `src/lib/meta-capi.ts`): Purchase (Stripe webhook, `reportPurchase` in
+  `lib/billing.ts`), Lead (`handleForm`: business-registration, ad-inquiry) and CompleteRegistration
+  (`/api/account/register`) also go from the server. The token is only `META_CAPI_TOKEN` (Vercel env, never in
+  code); `META_TEST_EVENT_CODE` sends everything to Events Manager → Test events instead of live data (remove it
+  after the check). Both unset = nothing is sent. **Same `event_id`** on both sides: the browser makes a UUID
+  (`newEventId`, only for a visitor who accepted cookies) and sends it as `px_id`; for Purchase it is the Stripe
+  session id (`sid`). **Consent** is the presence of `px_id`, or of `px` in a checkout request (the session's
+  metadata then carries `px_*`: fbp, fbc, IP, user agent, event name); a payment-link checkout has none, so no
+  server Purchase there. user_data: email and phone as SHA-256 (normalised), fbp, fbc, IP, user agent as they are.
+- **Chosen package** (17.12.2026): "Choose …" on /advertise goes to `/account/business?package=ID` and remembers it
+  in localStorage (`lib/chosen-package.ts`); `ChosenPackageNotice` on My business leads on to payment (or to
+  registering a business first), the package page preselects it (`?package=` or the memory), and BusinessForm's
+  done panel links to payment. Cleared on the page after a payment.
 - **Privacy Policy** (CMS content, edited on production 15.12.2026 with the client's OK): the Meta Pixel is named in
   what we collect, how we use it, who we share with (Meta Platforms), cookies and choices; "Last updated" moved to Dec 15.
   A fresh seed has only the placeholder, so repeat this text on any new database.

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
+import { readConsent } from '@/lib/consent'
 import { pixelThenGo, pixelTrack } from '@/lib/pixel'
 
 import { Field, FormMessage, formInputs, type Option } from './fields'
@@ -30,6 +31,7 @@ export function AdCheckoutForm({ slots, chosen, price, values = {} }: { slots: (
     }
     setBusy(true)
     setMessage(null)
+    if (readConsent() === 'granted') fd.set('px', '1')
     const res = await fetch('/api/account/ads/checkout', { method: 'POST', body: fd, credentials: 'include' }).catch(() => null)
     const body = ((await res?.json().catch(() => ({}))) ?? {}) as Body
     if (res?.ok && body.url) {

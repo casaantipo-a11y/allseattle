@@ -6,6 +6,7 @@ import { AccountShell } from '@/components/account/AccountShell'
 import { ManageBilling, PackagePicker } from '@/components/account/PackagePicker'
 import { ContactEmail } from '@/components/ContactEmail'
 import { PixelPurchase, type PurchaseQuery } from '@/components/PixelPurchase'
+import { ForgetChosenPackage } from '@/components/account/ChosenPackage'
 import { getCustomer } from '@/lib/account'
 import { effectivePackage, priceText } from '@/lib/business'
 import { myBusiness } from '@/lib/business-cabinet'
@@ -18,7 +19,7 @@ import { rowId } from '@/lib/row-id'
 
 export const metadata: Metadata = { title: 'Package' }
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string } & PurchaseQuery> }
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string; package?: string | string[] } & PurchaseQuery> }
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: SITE_TZ })
 
@@ -66,6 +67,7 @@ export default async function BusinessPackagePage({ params, searchParams }: Prop
       }
     >
       {paid ? <PixelPurchase query={sp} /> : null}
+      {paid ? <ForgetChosenPackage /> : null}
       {paid ? (
         <div className="success-panel mb-6" role="status">
           <div>
@@ -107,6 +109,7 @@ export default async function BusinessPackagePage({ params, searchParams }: Prop
           <h2>Choose a package</h2>
           <PackagePicker
             businessId={biz.id}
+            preselect={typeof sp.package === 'string' ? rowId(sp.package) : undefined}
             packages={packages.map((p) => ({
               id: p.id,
               name: p.name,

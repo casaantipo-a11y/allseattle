@@ -4,6 +4,7 @@ import sharp from 'sharp'
 import { z } from 'zod'
 
 import { effectivePackage } from './business'
+import { eventIdFrom, refererOf, requestUser, sendCapi } from './meta-capi'
 import { type NoticePhoto, notifyEmail, notifyTelegram } from './notify'
 import { sendPriceRequestMail } from './price-request'
 import type { Business } from '../payload-types'
@@ -321,6 +322,23 @@ export async function handleForm(key: FormKey, req: Request): Promise<Response> 
       if (photoIds.length) await payload.delete({ collection: 'media', where: { id: { in: photoIds } }, overrideAccess: true }).catch((e) => console.error('[forms] could not drop the photos of a refused submission', e))
       return json({ error: 'Too many requests from your connection. Please try again in an hour.' }, 429)
     }
+  }
+
+  // Lead for Meta from the server too (Conversions API), same event_id as the browser's. Only when the browser
+  // sent one — it does so only for a visitor who accepted cookies.
+  const pixelId = key === 'business-registration' || key === 'ad-inquiry' ? eventIdFrom(fd.get('px_id')) : null
+  if (pixelId) {
+    const pkgName = typeof doc.desiredPackage === 'object' ? doc.desiredPackage?.name : undefined
+    await sendCapi({
+      name: 'Lead',
+      id: pixelId,
+      url: refererOf(req),
+      user: { ...requestUser(req, ip), email: doc.email, phone: doc.phone },
+      custom:
+        key === 'business-registration'
+          ? { content_name: 'Add business form', content_category: 'business_listing', ...(pkgName ? { package: pkgName } : {}) }
+          : { content_name: 'Place an ad form', content_category: 'advertising' },
+    })
   }
 
   const unsubscribed = key === 'newsletter' && d.action === 'unsubscribe'

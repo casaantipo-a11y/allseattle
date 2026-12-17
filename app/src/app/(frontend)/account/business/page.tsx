@@ -3,10 +3,13 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { AccountShell } from '@/components/account/AccountShell'
+import { ChosenPackageNotice } from '@/components/account/ChosenPackage'
 import { ContactEmail } from '@/components/ContactEmail'
 import { getCustomer } from '@/lib/account'
-import { bizUrl, effectivePackage } from '@/lib/business'
+import { bizUrl, effectivePackage, priceText } from '@/lib/business'
 import { MAX_BUSINESSES, myBusinesses } from '@/lib/business-cabinet'
+import { getPackages } from '@/lib/queries'
+import { rowId } from '@/lib/row-id'
 import { requestsByBusiness, viewsByDoc } from '@/lib/stats'
 import { mediaUrl } from '@/lib/media'
 import { SITE_TZ } from '@/lib/site'
@@ -25,10 +28,13 @@ const STATE = {
 
 // "My business" (stage 3, step 3): the businesses this account manages, with
 // their status and package, and the way to register one.
-export default async function MyBusinessPage() {
+export default async function MyBusinessPage({ searchParams }: { searchParams: Promise<{ package?: string | string[] }> }) {
+  const { package: chosen } = await searchParams
+  // "Choose …" on /advertise comes here with ?package=: it is kept through login, so the choice isn't lost on the way
+  const chosenId = typeof chosen === 'string' ? rowId(chosen) : -1
   const me = await getCustomer()
-  if (!me) redirect(`/account/login?next=${encodeURIComponent('/account/business')}`)
-  const businesses = await myBusinesses(me.id)
+  if (!me) redirect(`/account/login?next=${encodeURIComponent(`/account/business${chosenId > 0 ? `?package=${chosenId}` : ''}`)}`)
+  const [businesses, packages] = await Promise.all([myBusinesses(me.id), getPackages()])
   const ids = businesses.map((b) => b.id)
   const [views, requests, websiteClicks, calls] = await Promise.all([
     viewsByDoc('business', ids),
@@ -52,6 +58,11 @@ export default async function MyBusinessPage() {
         </>
       }
     >
+      <ChosenPackageNotice
+        packages={packages.filter((p) => p.priceMonthly > 0).map((p) => ({ id: p.id, name: p.name, price: `${priceText(p.priceMonthly, p.currency ?? 'USD')}/month` }))}
+        urlId={chosenId > 0 ? chosenId : undefined}
+        businesses={businesses.filter((b) => b.status !== 'rejected').map((b) => ({ id: b.id, name: b.name }))}
+      />
       {canAdd ? (
         <div className="mb-6">
           <Link href="/account/business/new" className="btn">

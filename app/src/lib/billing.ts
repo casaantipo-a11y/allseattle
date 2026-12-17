@@ -4,6 +4,7 @@ import type { Business, Customer, Package } from '@/payload-types'
 
 import { CHECK, fail, isOwner, notifyTeam, payloadClient, relId, teamReplyTo, type CabinetResult } from './cabinet'
 import { emailLayout, sendMail } from './email'
+import { sendCapi } from './meta-capi'
 import { absoluteUrl } from './site'
 import { assertBusinessWithinPackage } from '../hooks/packageLimits'
 import { syncAdSubscription } from './ad-billing'
@@ -105,7 +106,7 @@ export function packageSessionParams(biz: Business, pkg: Package, buyer: { custo
 }
 
 /** Stripe Checkout for a package of one of the account's businesses. */
-export async function startPackageCheckout(customer: Customer, bizId: number, packageId: number, consent: boolean): Promise<CabinetResult & { url?: string }> {
+export async function startPackageCheckout(customer: Customer, bizId: number, packageId: number, consent: boolean, px: Record<string, string> = {}): Promise<CabinetResult & { url?: string }> {
   if (!stripeEnabled()) return fail(503, NOT_SET_UP)
   const payload = await payloadClient()
   const biz = (await payload.findByID({ collection: 'businesses', id: bizId, depth: 0, overrideAccess: true, disableErrors: true })) as Business | null
@@ -118,15 +119,15 @@ export async function startPackageCheckout(customer: Customer, bizId: number, pa
   if (!consent) return fail(400, CHECK, { consent: 'Please confirm the monthly payment' })
 
   try {
-    const session = await stripe<{ url: string }>(
-      'POST',
-      '/checkout/sessions',
-      packageSessionParams(biz, pkg, { customer: await stripeCustomerFor(customer) }, { businessId: biz.id, packageId: pkg.id, customerId: customer.id }, {
-        // pkg, v and sid feed the Meta Pixel Purchase on the page Stripe returns to (once per sid)
-        success: `/account/business/${biz.id}/package?paid=1&pkg=${encodeURIComponent(pkg.name)}&v=${pkg.priceMonthly}&sid={CHECKOUT_SESSION_ID}`,
-        cancel: `/account/business/${biz.id}/package`,
-      }),
-    )
+    const params = packageSessionParams(biz, pkg, { customer: await stripeCustomerFor(customer) }, { businessId: biz.id, packageId: pkg.id, customerId: customer.id }, {
+      // pkg, v and sid feed the Meta Pixel Purchase on the page Stripe returns to (once per sid)
+      success: `/account/business/${biz.id}/package?paid=1&pkg=${encodeURIComponent(pkg.name)}&v=${pkg.priceMonthly}&sid={CHECKOUT_SESSION_ID}`,
+      cancel: `/account/business/${biz.id}/package`,
+    })
+    // The visitor's pixel data for the webhook's server-side Purchase (only if they accepted cookies); on the
+    // session only — the subscription's own metadata stays as it was.
+    if (px.px) params.metadata = { ...params.metadata, ...px, px_name: pkg.name }
+    const session = await stripe<{ url: string }>('POST', '/checkout/sessions', params)
     return { ok: true, id: biz.id, message: 'Redirecting to payment…', url: session.url }
   } catch (e) {
     console.error('[billing] checkout failed', e)
@@ -272,6 +273,44 @@ const subIdOf = (o: Record<string, unknown>): string | null => {
   return parent?.subscription_details?.subscription ?? null
 }
 
+/**
+ * Meta's Purchase from the server (Conversions API), for a checkout whose visitor accepted cookies (the
+ * session's metadata says so: lib/meta-capi.ts `pxMeta`). event_id is the session id — the same one the
+ * browser's Purchase on the success page carries (`sid`), so Meta counts the payment once. value is the
+ * price before tax, like the browser's. A payment-link checkout has no `px`: nobody consented there.
+ */
+async function reportPurchase(o: Record<string, unknown>, created?: number) {
+  try {
+    const m = (o.metadata ?? {}) as Record<string, string | undefined>
+    const cents = Number(o.amount_subtotal ?? o.amount_total)
+    if (m.px !== '1' || typeof o.id !== 'string' || !(cents > 0)) return
+    const details = o.customer_details as { email?: string | null; phone?: string | null } | undefined
+    let email = details?.email
+    let phone = details?.phone
+    const customerId = Number(m.customerId)
+    if (customerId) {
+      const owner = await (await payloadClient()).findByID({ collection: 'customers', id: customerId, depth: 0, overrideAccess: true, disableErrors: true })
+      email = owner?.email ?? email
+      phone = owner?.phone ?? phone
+    }
+    await sendCapi({
+      name: 'Purchase',
+      id: o.id,
+      time: created,
+      url: typeof o.success_url === 'string' ? o.success_url.replace('{CHECKOUT_SESSION_ID}', o.id) : undefined,
+      user: { email, phone, fbp: m.px_fbp, fbc: m.px_fbc, ip: m.px_ip, ua: m.px_ua },
+      custom: {
+        content_name: m.px_name ?? 'Package',
+        ...(m.px_cat ? { content_category: m.px_cat } : {}),
+        value: cents / 100,
+        currency: String(o.currency ?? 'usd').toUpperCase(),
+      },
+    })
+  } catch (e) {
+    console.error('[billing] Meta Purchase not sent', e instanceof Error ? e.message : e)
+  }
+}
+
 /** The webhook's work, per event type. Unknown events are ignored. */
 export async function handleStripeEvent(event: StripeEvent) {
   const o = event.data.object
@@ -281,6 +320,7 @@ export async function handleStripeEvent(event: StripeEvent) {
       const id = subIdOf(o)
       const email = (o.customer_details as { email?: string | null } | undefined)?.email ?? undefined
       if (id) await syncSubscription(id, { welcome: true, buyerEmail: email })
+      await reportPurchase(o, event.created)
       return
     }
     case 'invoice.paid':
